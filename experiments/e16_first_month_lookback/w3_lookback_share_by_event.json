@@ -1,0 +1,146 @@
+{
+ "A": {
+  "lb": {
+   "RCLOSE": 73752,
+   "WCLOSE": 216474,
+   "CREATE": 166093,
+   "RENAME": 50648,
+   "UNLINK": 121317
+  },
+  "win": {
+   "RCLOSE": 5002155,
+   "CREATE": 3074884,
+   "WCLOSE": 3646097,
+   "RENAME": 1182572,
+   "UNLINK": 2670559
+  }
+ },
+ "D": {
+  "lb": {
+   "CREATE": 5444,
+   "WCLOSE": 1292,
+   "RCLOSE": 2865,
+   "UNLINK": 1144,
+   "RENAME": 9
+  },
+  "win": {
+   "WCLOSE": 5498333,
+   "CREATE": 3616954,
+   "RENAME": 221552,
+   "UNLINK": 2714865,
+   "RCLOSE": 5310845
+  }
+ },
+ "E": {
+  "lb": {
+   "CREATE": 25178,
+   "WCLOSE": 49091,
+   "UNLINK": 15760,
+   "RCLOSE": 43847,
+   "RENAME": 5413
+  },
+  "win": {
+   "RCLOSE": 6283397,
+   "UNLINK": 441385,
+   "CREATE": 1482256,
+   "WCLOSE": 1286676,
+   "RENAME": 218114
+  }
+ },
+ "F": {
+  "lb": {
+   "UNLINK": 203,
+   "RCLOSE": 201,
+   "WCLOSE": 205,
+   "CREATE": 145,
+   "RENAME": 2
+  },
+  "win": {
+   "RCLOSE": 13523601,
+   "RENAME": 222161,
+   "WCLOSE": 1329920,
+   "CREATE": 432263,
+   "UNLINK": 972910
+  }
+ },
+ "G": {
+  "lb": {
+   "CREATE": 27319,
+   "WCLOSE": 44008,
+   "RCLOSE": 51858,
+   "RENAME": 1804,
+   "UNLINK": 3744
+  },
+  "win": {
+   "RCLOSE": 1625814,
+   "CREATE": 654532,
+   "WCLOSE": 616975,
+   "RENAME": 400655,
+   "UNLINK": 257460
+  }
+ },
+ "H": {
+  "lb": {
+   "WCLOSE": 33498,
+   "CREATE": 8221,
+   "UNLINK": 2200,
+   "RENAME": 1898,
+   "RCLOSE": 17317
+  },
+  "win": {
+   "RCLOSE": 2497944,
+   "WCLOSE": 546669,
+   "CREATE": 542219,
+   "RENAME": 345182,
+   "UNLINK": 18863
+  }
+ },
+ "I": {
+  "lb": {
+   "RCLOSE": 18021,
+   "WCLOSE": 118650,
+   "CREATE": 94929,
+   "UNLINK": 87866,
+   "RENAME": 47506
+  },
+  "win": {
+   "RCLOSE": 1114917,
+   "UNLINK": 1041642,
+   "CREATE": 1664019,
+   "WCLOSE": 1485828,
+   "RENAME": 562848
+  }
+ },
+ "B": {
+  "lb": {
+   "RCLOSE": 84987,
+   "CREATE": 88640,
+   "WCLOSE": 122113,
+   "RENAME": 25070,
+   "UNLINK": 21587
+  },
+  "win": {
+   "WCLOSE": 7500392,
+   "CREATE": 7057861,
+   "RCLOSE": 7594248,
+   "UNLINK": 2367540,
+   "RENAME": 2618756
+  }
+ },
+ "C": {
+  "lb": {
+   "RCLOSE": 19114,
+   "WCLOSE": 58234,
+   "CREATE": 49282,
+   "RENAME": 23604,
+   "UNLINK": 955
+  },
+  "win": {
+   "CREATE": 9609923,
+   "WCLOSE": 8376165,
+   "RCLOSE": 8648856,
+   "UNLINK": 5718416,
+   "RENAME": 3181942
+  }
+ }
+}

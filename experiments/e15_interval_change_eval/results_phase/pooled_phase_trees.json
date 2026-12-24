@@ -1,0 +1,74 @@
+{
+ "labels": [
+  "A",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I"
+ ],
+ "offsets": 72,
+ "mean_W3_interval_h": 4.257583723312341,
+ "reps": 400,
+ "seed": 15,
+ "bytes": {
+  "R_logged_phase": 1.288872939314506,
+  "R_over_offsets_mean": 1.338607206916929,
+  "R_over_offsets_min_max": [
+   1.2839330067655075,
+   1.3655321763610175
+  ],
+  "share_of_offsets_with_R_at_most_logged": 0.05555555555555555,
+  "R_trees_and_phase_ci95": [
+   1.256274198313681,
+   1.4163042481580217
+  ],
+  "R_trees_only_logged_phase_ci95": [
+   1.221538321844907,
+   1.3410298245639376
+  ],
+  "dC_over_offsets_mean_pct": 0.49960158319282655,
+  "dC_trees_and_phase_ci95_pct": [
+   -0.10456623595460013,
+   1.8310749770796901
+  ],
+  "R_pred": 1.349808362805463,
+  "R_pred_ci95": [
+   1.3388315974108556,
+   1.3576690247029726
+  ],
+  "R_pred_within_trees_and_phase_ci95": true,
+  "H1_rel_error_at_offsets_mean": -0.008298330486894656
+ },
+ "count": {
+  "R_logged_phase": 1.1754663085996047,
+  "R_over_offsets_mean": 1.2492176313729817,
+  "R_over_offsets_min_max": [
+   1.1754663085996047,
+   1.3204637971895965
+  ],
+  "share_of_offsets_with_R_at_most_logged": 0.013888888888888888,
+  "R_trees_and_phase_ci95": [
+   1.0820800148742713,
+   1.4148839517189735
+  ],
+  "R_trees_only_logged_phase_ci95": [
+   0.9910770065521276,
+   1.3874478163560156
+  ],
+  "dC_over_offsets_mean_pct": 0.44956790736740637,
+  "dC_trees_and_phase_ci95_pct": [
+   -0.07608146360970403,
+   1.1340164512782078
+  ],
+  "R_pred": 1.3528889712939638,
+  "R_pred_ci95": [
+   1.3448176566698735,
+   1.3590126484610883
+  ],
+  "R_pred_within_trees_and_phase_ci95": true,
+  "H1_rel_error_at_offsets_mean": -0.07662959941334002
+ },
+ "elapsed_s": 86.4
+}

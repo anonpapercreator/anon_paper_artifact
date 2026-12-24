@@ -1,0 +1,7 @@
+bytes 0.25 max |gap| in C/rho at equal V: 0.0023
+bytes 1 max |gap| in C/rho at equal V: 0.0053
+bytes 6 max |gap| in C/rho at equal V: 0.0145
+count 0.25 max |gap| in C/rho at equal V: 0.0032
+count 1 max |gap| in C/rho at equal V: 0.0063
+count 6 max |gap| in C/rho at equal V: 0.0120
+233

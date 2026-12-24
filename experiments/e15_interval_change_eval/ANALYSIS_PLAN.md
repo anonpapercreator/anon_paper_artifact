@@ -1,0 +1,150 @@
+# e15: evaluation of the October 2026 change from 6-hour to 4-hour migrate runs
+
+Written December 21, 2026, before any audit record from after the change has been extracted or read.
+Authors of the plan: the paper's authors. The commit that adds this file, and the commit that adds
+`predictions.json`, both precede the first post-change audit extraction; their hashes go in the paper.
+
+## 1. The change
+
+Between October 6 and October 20, 2026, the facility changed every migrate policy on its 17 HSM file
+systems from runs 6 hours apart to runs 4 hours apart (`run [...] every 4 hours`; policy document of
+December 8, 2026). A member of the facility's staff made the change
+on the basis of the model and the August to September measurements. The model's 4-hour values for file system A
+(exposure 2.446 h by volume, fraction copied 0.9696) had been computed before the change.
+[Redacted for anonymous review on December 24, 2026: two phrases that would identify the authors. Nothing else in this
+plan was changed.]
+
+Evidence (e14): policy-log intervals median 6.24 h from July 29 to September 29 (4,012 intervals);
+median 4.18 h from October 20 to December 21 (6,021 intervals); log complete from October 20.
+
+## 2. What has been seen before this plan
+
+- The post-change policy log: run times of all migrate policies (used here as the treatment schedule)
+  and, for file system A only, the numbers of records submitted by its runs on October 6, 19, 20 and 21.
+- No audit record dated after September 27, 2026 (the end of the first window).
+
+## 3. Windows
+
+- Pre-change window W1: August 28 to September 26, 2026 (UTC), the paper's observation period.
+- Post-change window W3 (primary): October 21 to November 19, 2026 (UTC), 30 days, inside the complete
+  part of the post-change log.
+- W4 (secondary): November 20 to December 19, 2026 (UTC).
+
+## 4. File systems
+
+Primary: A, D, E, F, G, H, I (A, D, E, F, G, H, I), the seven file
+systems whose W1 extracts are available for the predictions. A file system enters the evaluation only
+if its audit logs cover every day of W3. B and C (B, C) and the other file systems are analysed
+as exploratory if their logs are available; they have no registered prediction.
+
+## 5. Predictions (from W1 only; `predict.py`, `predictions.json`)
+
+For each primary file system, from its W1 lifecycles (the e10 lifecycles, rebuilt and checked as in
+e13), the Kaplan-Meier survival curves by volume and by count, and the model of Section 5 with the
+i.i.d.-interval form used in e12:
+
+- `C_pre`, `V_pre`: equally spaced runs at the file system's mean interval in W1 (policy log).
+- `C_post`, `V_post`: the file system's run intervals in W3 (policy log), i.i.d. form.
+- Predicted exposure reduction `R_pred = V_pre / V_post`; predicted change in archive writes
+  `dC_pred = C_post / C_pre - 1`.
+- Pooled values weight each file system by its W1 bytes (or files). Intervals: 95%, bootstrap over
+  directory trees stratified by file system, 400 replicates, seed 15.
+
+## 6. Outcomes (from W3 audit records; computed after the predictions are committed)
+
+Lifecycles of W3 with the e10 pipeline (`--t0 2026-10-21 --t1 2026-11-20`), on extracts made with the
+same reducer, key file, prefix depth and exclusions as W1.
+
+- O1 (realised): replay of the W3 lifecycles against the logged W3 runs (e12 method, birth cutoff
+  as in e12): `C_act`, `V_act`.
+- O2 (counterfactual on the same lifecycles): replay against equally spaced runs at the file
+  system's W1 mean interval, averaged over 72 phases: `C_cf`, `V_cf`.
+- Realised reduction `R_real = V_cf / V_act`; realised change in archive writes
+  `dC_real = C_act / C_cf - 1`.
+- O3 (model given the W3 workload): the model with the W3 survival curves at the W3 intervals,
+  against O1.
+
+## 7. Hypotheses and criteria (by volume primary, by count secondary; pooled primary)
+
+- H1, prospective prediction of the exposure reduction: `|R_real / R_pred - 1| <= 0.10`.
+- H2, archive writes: (a) `dC_real` lies within the 95% interval of `dC_pred`, or differs from it by
+  less than 1 percentage point; (b) `dC_real < 3%`.
+- H3, model under the new schedule: the 95% interval of `V_act / V_model(W3)` and of
+  `C_act / C_model(W3)` lies within [0.95, 1.05].
+- Each hypothesis is reported as met or not met, with the estimates and intervals, for the pooled
+  result and for each file system. No result is excluded after the fact. Any deviation from this plan
+  is recorded in this file, dated, before the result it affects is reported.
+
+## 8. Secondary measures
+
+- Files submitted per W3 run (policy log) against the model count prediction from the W3 curve.
+- The same outcomes for W4.
+- Read-before-deletion shares (e13 definitions) for W3, if the extracts include read closes.
+
+## Amendment 1 (December 21, 2026, 21:55 local time; before any W3 audit record is extracted or read)
+
+Finding that prompts it. An audit log file is stored under the directory of the day on which the file
+was opened, and a file stays open for days to weeks (record-weighted: 49% to 96% of records lie more
+than a day after the directory date; up to 55 days). The reducer reads the directories of the window
+only, so records written during the window into files opened before it are missed. Measured on W1 with
+the W2 extracts (directories July 29 to August 27): missed CREATE records 0.0% (F) to 1.6% (H) and
+11.4% (I); TB written in W1 rises by 0% (F) to 26% (I). The exposure reduction from hourly runs changes
+by at most 0.01; the fraction copied then deleted within 28 days changes by up to 2.8 percentage
+points (H, by volume). Files opened more than 31 days before W1 and still open remain unmeasured.
+
+Changes to this plan:
+1. W3 extraction reads the directories from 2026-09-20 to 2026-11-19 (a 31-day lookback, as for the
+   completed W1); the pipeline keeps records timed in W3 only. W4 likewise with a 31-day lookback.
+2. The coverage criterion of Section 4 is applied to record times: a file system enters the
+   evaluation if its W3 extract has user-node records on every day of W3. Directory days without
+   audit files (E 29/30, H 28/30 in the residency check) do not by themselves exclude a file
+   system, because records of those days may lie in files opened earlier.
+3. Predictions are recomputed from the completed W1 (W1 directories plus W2-directory records timed
+   in W1) and committed as `predictions_amended.json` before any W3 audit record is read. Both the
+   original and the amended predictions are reported; the amended predictions are primary because
+   W3 is extracted by the same method.
+
+## Note 1 (December 23, 2026, local time; after the registered outcomes were computed)
+
+This note records an analysis that this plan did not register. It changes no hypothesis, criterion or
+prediction above.
+
+After `evaluate.py` gave the registered outcomes (commit 6018616, December 22, 2026), we wrote
+`phase_sensitivity.py`. The script shifts the logged W3 run sequence by 72 offsets that are spread evenly
+over one mean W3 interval, and it replays the same lifecycles at each offset. We wrote the script because
+H3 failed by volume and because the logged run times gave the largest exposure of the 72 offsets on D and
+I. The choice of 72 offsets and the decision to average over them were made after we had seen the
+registered outcomes.
+
+The results of this analysis are exploratory. They are reported separately from the registered outcomes,
+in `RESULTS.md` and `results_phase/`, and in Section 7.5 of the paper as an unregistered
+analysis. The shifted run sequences place file creation at a uniform phase relative to the runs, which is
+assumption (A3). The phase-averaged ratio of replay to model therefore does not test (A3), and it does not
+replace H3. The registered result for H3 remains a failure.
+
+## Note 2 (December 23, 2026, local time; after the registered outcomes were computed)
+
+This note records three further analyses that this plan did not register. They change no hypothesis, criterion,
+prediction or registered outcome. Code and results: `experiments/e17_a3_blocks`.
+
+1. A direct test of (A3): the volume- and count-weighted mean wait of due data for the next logged run, divided by
+   E[P^2]/(2E[P]) of the logged W3 intervals, per file system and pooled over A and D to I; and Spearman correlations
+   of each interval with the records submitted at its start and with the bytes created before it, with p-values from
+   circular shifts and a Holm adjustment over 36 tests (W1 and W3, nine file systems).
+2. Intervals from a two-way bootstrap that resamples the days of file creation together with the directory trees
+   (Owen 2007), paired with the tree draws of Section 7 (seed 15). The registered intervals remain the tree-only ones.
+3. The volume-weighted percentiles of the delay from creation to selection, and of the unprotected volume over time.
+
+## Note 3 (December 23, 2026, local time; after the registered outcomes were computed)
+
+The following analyses were not registered. They change no hypothesis, criterion, prediction or registered outcome.
+Code and results: `experiments/e19_protection_delay` (versions.py) and `experiments/e20_atime_replay`.
+
+1. The time from selection to the first and to the third completed copy, from the DMF library-server logs, and the
+   outcome of selected file versions that had no completed copy (all failed with 0x80C1000E, the file having changed
+   after selection).
+2. First-month replays (A to I) in which a run protects a file only after its first or its last close after writing,
+   and (A and D to I) in which reads postpone selection under the file systems' relatime rule.
+3. Reason B and C had no registered prediction (recorded December 23, 2026): when the plan was written, the first-window
+   user-node audit logs of B and C, which hold their read closes, were offline on tape (project runbook of the reads
+   extraction, December 20 to 21, 2026), so their first-month extracts with reads were not available.

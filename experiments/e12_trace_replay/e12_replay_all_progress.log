@@ -1,0 +1,18 @@
+A: 5245883 lifecycles, 5245782 replayed, 115 runs, 106s
+B: 5517355 lifecycles, 5517270 replayed, 115 runs, 221s
+C: 9155332 lifecycles, 9151881 replayed, 115 runs, 421s
+D: 4241421 lifecycles, 4241352 replayed, 115 runs, 501s
+E: 1373606 lifecycles, 1373590 replayed, 115 runs, 525s
+F: 1158440 lifecycles, 1158351 replayed, 115 runs, 542s
+G: 2790847 lifecycles, 2790847 replayed, 115 runs, 597s
+H: 1997022 lifecycles, 1996985 replayed, 114 runs, 627s
+I: 495562 lifecycles, 495523 replayed, 115 runs, 636s
+rep 50/400 739s
+rep 100/400 837s
+rep 150/400 939s
+rep 200/400 1037s
+rep 250/400 1137s
+rep 300/400 1235s
+rep 350/400 1331s
+rep 400/400 1433s
+done 1433.1

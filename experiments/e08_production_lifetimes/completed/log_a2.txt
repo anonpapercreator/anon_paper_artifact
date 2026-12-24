@@ -1,0 +1,14 @@
+CREATE next event: {'WCLOSE': 4594495, 'none': 481530, 'UNLINK': 134411, 'RENAME': 73534, 'CREATE': 36047}
+UNLINK prev event: {'WCLOSE': 476295, 'none': 405436, 'RENAME': 156394, 'CREATE': 134411, 'UNLINK': 71974}
+nlink        1      2
+prev                 
+CREATE   55221  79190
+RENAME  156393      1
+UNLINK   71972      2
+WCLOSE  476274     21
+none    405436      0
+CREATE->CREATE (no UNLINK between): 113606 gap q: [2.7, 8.2, 51.8, 87468.0, 551787.1]
+  exact-zero gaps: 989
+UNLINK->UNLINK: 71975 nlink: {1: 71973, 2: 2}
+paired 766408 (mtime - tcreate) q: [-78453837.0, -10727613.0, -3101572.0, -64.0, -0.0, 0.0, 3.0]
+lifetime q (s): [93.0, 858.2, 4827.1, 14973.6, 85064.5, 1257327.5]

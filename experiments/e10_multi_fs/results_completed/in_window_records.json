@@ -1,0 +1,50 @@
+{
+ "D": {
+  "in_window_from_first_month_dirs": 44499763,
+  "in_window_from_lookback_dirs": 31907
+ },
+ "F": {
+  "in_window_from_first_month_dirs": 2675356,
+  "in_window_from_lookback_dirs": 7
+ },
+ "J": {
+  "in_window_from_first_month_dirs": 116886,
+  "in_window_from_lookback_dirs": 266
+ },
+ "L": {
+  "in_window_from_first_month_dirs": 1736,
+  "in_window_from_lookback_dirs": 0
+ },
+ "E": {
+  "in_window_from_first_month_dirs": 3975807,
+  "in_window_from_lookback_dirs": 54197
+ },
+ "G": {
+  "in_window_from_first_month_dirs": 6859014,
+  "in_window_from_lookback_dirs": 101602
+ },
+ "A": {
+  "in_window_from_first_month_dirs": 12747620,
+  "in_window_from_lookback_dirs": 181679
+ },
+ "I": {
+  "in_window_from_first_month_dirs": 1601352,
+  "in_window_from_lookback_dirs": 174996
+ },
+ "H": {
+  "in_window_from_first_month_dirs": 5317839,
+  "in_window_from_lookback_dirs": 82755
+ },
+ "B": {
+  "in_window_from_first_month_dirs": 17746083,
+  "in_window_from_lookback_dirs": 166873
+ },
+ "C": {
+  "in_window_from_first_month_dirs": 22578372,
+  "in_window_from_lookback_dirs": 0
+ },
+ "K": {
+  "in_window_from_first_month_dirs": 7303142,
+  "in_window_from_lookback_dirs": 0
+ }
+}

@@ -1,0 +1,2 @@
+{"sample": 200000, "C_bytes": 0.979788008018646, "V_h_bytes": 3.665340340949564, "C_count": 0.87267, "V_h_count": 3.0957323201485654}
+{"vectorised_C_bytes": 0.979788008018646, "vectorised_V_h_bytes": 3.6653403409495975, "vectorised_C_count": 0.87267, "vectorised_V_h_count": 3.095732320148533}

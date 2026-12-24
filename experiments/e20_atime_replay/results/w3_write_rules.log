@@ -1,0 +1,34 @@
+A {'R_create': 1.3293, 'R_create_registered': 1.3293, 'R_write1': 1.3193, 'R_write': 1.2826} 123s
+D {'R_create': 1.216, 'R_create_registered': 1.216, 'R_write1': 1.2117, 'R_write': 1.1268} 256s
+E {'R_create': 1.4184, 'R_create_registered': 1.4184, 'R_write1': 1.4152, 'R_write': 1.3976} 303s
+F {'R_create': 1.2215, 'R_create_registered': 1.2215, 'R_write1': 1.2213, 'R_write': 1.1602} 335s
+G {'R_create': 1.2979, 'R_create_registered': 1.2979, 'R_write1': 1.2651, 'R_write': 1.1989} 356s
+H {'R_create': 1.3372, 'R_create_registered': 1.3372, 'R_write1': 1.1934, 'R_write': 1.1627} 379s
+I {'R_create': 1.0271, 'R_create_registered': 1.0271, 'R_write1': 1.0959, 'R_write': 1.0907} 425s
+{
+ "create": {
+  "V_act_h": 2.508941482965284,
+  "V_cf_h": 3.233706783717208,
+  "R": 1.2888729393143654,
+  "dC_pct": 0.6562810435483346,
+  "R_first_copy": 1.2792860603468894,
+  "files_never_selected_act": 0.0
+ },
+ "write1": {
+  "V_act_h": 2.8796290591708904,
+  "V_cf_h": 3.6319930678219845,
+  "R": 1.2612711544408837,
+  "dC_pct": 0.5300991615964978,
+  "R_first_copy": 1.2544444040398355,
+  "files_never_selected_act": 0.0
+ },
+ "write": {
+  "V_act_h": 3.4295593554233497,
+  "V_cf_h": 4.179897171571174,
+  "R": 1.2187854876928355,
+  "dC_pct": 0.5060063146238303,
+  "R_first_copy": 1.2149827676138127,
+  "files_never_selected_act": 0.0
+ }
+}
+done 425s

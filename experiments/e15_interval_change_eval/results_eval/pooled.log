@@ -1,0 +1,20 @@
+A      bytes R_real 1.329 [1.28  1.372]  R_pred 1.352  H1 True | dC_real 0.28% [-0.07  0.91]  dC_pred 0.69%  H2a True H2b True | V/model 1.020 [0.988 1.059]  C/model 1.001 [0.998 1.007]  H3 False
+A      count R_real 1.351 [1.278 1.445]  R_pred 1.345  H1 True | dC_real 0.39% [-0.07  1.02]  dC_pred 1.26%  H2a True H2b True | V/model 1.003 [0.938 1.06 ]  C/model 1.002 [0.998 1.007]  H3 False
+D      bytes R_real 1.216 [1.147 1.328]  R_pred 1.316  H1 True | dC_real 6.02% [ 0.3  15.36]  dC_pred 2.00%  H2a False H2b False | V/model 1.052 [1.    1.122]  C/model 1.018 [0.999 1.04 ]  H3 False
+D      count R_real 1.332 [1.266 1.377]  R_pred 1.343  H1 True | dC_real 1.30% [0.02 4.7 ]  dC_pred 1.27%  H2a True H2b True | V/model 1.006 [0.977 1.043]  C/model 1.001 [0.995 1.009]  H3 True
+E      bytes R_real 1.418 [1.345 1.485]  R_pred 1.369  H1 True | dC_real 0.02% [-0.07  0.21]  dC_pred 0.10%  H2a True H2b True | V/model 0.966 [0.922 1.018]  C/model 1.000 [0.998 1.001]  H3 False
+E      count R_real 0.782 [0.555 1.446]  R_pred 1.367  H1 False | dC_real 0.15% [-0.05  0.54]  dC_pred 0.23%  H2a True H2b True | V/model 1.749 [0.943 2.462]  C/model 1.000 [0.997 1.003]  H3 False
+F      bytes R_real 1.222 [1.144 1.385]  R_pred 1.340  H1 True | dC_real 0.34% [-0.01  1.33]  dC_pred 0.01%  H2a True H2b True | V/model 1.090 [0.96  1.165]  C/model 1.002 [0.999 1.009]  H3 False
+F      count R_real 1.238 [1.021 1.424]  R_pred 1.340  H1 True | dC_real 0.04% [-0.11  0.57]  dC_pred 0.01%  H2a True H2b True | V/model 1.070 [0.93  1.313]  C/model 0.999 [0.997 1.004]  H3 False
+G      bytes R_real 1.298 [1.209 1.43 ]  R_pred 1.364  H1 True | dC_real -0.05% [-0.16  0.11]  dC_pred 0.05%  H2a True H2b True | V/model 1.049 [0.954 1.125]  C/model 0.999 [0.997 1.   ]  H3 False
+G      count R_real 1.611 [1.416 1.758]  R_pred 1.363  H1 False | dC_real 0.02% [-0.01  0.07]  dC_pred 0.02%  H2a True H2b True | V/model 0.846 [0.776 0.964]  C/model 1.000 [0.999 1.   ]  H3 False
+H      bytes R_real 1.337 [1.288 1.477]  R_pred 1.373  H1 True | dC_real 0.02% [-0.    0.06]  dC_pred 0.06%  H2a True H2b True | V/model 1.028 [0.929 1.069]  C/model 1.000 [1. 1.]  H3 False
+H      count R_real 1.292 [1.185 1.526]  R_pred 1.372  H1 True | dC_real 0.05% [0.02 0.17]  dC_pred 0.10%  H2a True H2b True | V/model 1.062 [0.899 1.158]  C/model 1.000 [1.    1.001]  H3 False
+I      bytes R_real 1.027 [0.914 1.412]  R_pred 1.356  H1 False | dC_real -0.60% [-3.61  0.13]  dC_pred 0.53%  H2a False H2b True | V/model 1.321 [0.972 1.477]  C/model 0.996 [0.95  1.015]  H3 False
+I      count R_real 0.986 [0.674 1.666]  R_pred 1.361  H1 False | dC_real 0.48% [0.17 1.54]  dC_pred 0.11%  H2a True H2b True | V/model 1.365 [0.807 1.993]  C/model 1.002 [1.    1.008]  H3 False
+pooled bytes R_real 1.289 [1.222 1.341]  R_pred 1.350  H1 True | dC_real 0.66% [0.02 1.79]  dC_pred 0.63%  H2a True H2b True | V/model 1.047 [1.009 1.1  ]  C/model 1.002 [0.998 1.006]  H3 False
+pooled count R_real 1.175 [0.991 1.387]  R_pred 1.353  H1 False | dC_real 0.55% [0.13 1.17]  dC_pred 0.73%  H2a True H2b True | V/model 1.150 [0.975 1.368]  C/model 1.001 [0.999 1.004]  H3 False
+B      bytes R_real 1.320 [1.271 1.363]  R_pred nan  H1 None | dC_real 0.58% [0.04 1.56]  dC_pred nan%  H2a None H2b None | V/model 1.030 [0.995 1.065]  C/model 1.001 [0.995 1.008]  H3 False
+B      count R_real 1.292 [1.216 1.372]  R_pred nan  H1 None | dC_real 0.91% [0.06 2.18]  dC_pred nan%  H2a None H2b None | V/model 1.054 [0.993 1.119]  C/model 1.003 [1.    1.009]  H3 False
+C      bytes R_real 1.355 [1.278 1.399]  R_pred nan  H1 None | dC_real 1.99% [0.09 5.5 ]  dC_pred nan%  H2a None H2b None | V/model 0.993 [0.964 1.048]  C/model 1.006 [1.    1.015]  H3 True
+C      count R_real 1.349 [1.293 1.409]  R_pred nan  H1 None | dC_real 1.68% [0.75 2.96]  dC_pred nan%  H2a None H2b None | V/model 0.994 [0.952 1.043]  C/model 1.001 [0.997 1.006]  H3 True

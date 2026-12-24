@@ -1,0 +1,11 @@
+A Vlog create/strict/rel h [3.6288, 3.6948, 3.6592] p6/p1 by vol [3.4496, 3.4359, 3.4319] 24s
+D Vlog create/strict/rel h [1.2864, 1.2864, 1.2864] p6/p1 by vol [2.8383, 2.8376, 2.8376] 39s
+E Vlog create/strict/rel h [3.6251, 3.6895, 3.6691] p6/p1 by vol [3.4774, 3.2945, 3.341] 42s
+F Vlog create/strict/rel h [2.9083, 3.0158, 2.9375] p6/p1 by vol [3.4876, 3.4873, 3.4878] 44s
+G Vlog create/strict/rel h [3.8106, 4.0145, 3.8387] p6/p1 by vol [3.4795, 3.5363, 3.5045] 60s
+H Vlog create/strict/rel h [3.9657, 3.9747, 3.9744] p6/p1 by vol [3.5054, 3.5054, 3.5044] 66s
+I Vlog create/strict/rel h [3.6951, 3.8116, 3.8013] p6/p1 by vol [3.4513, 3.3887, 3.4017] 67s
+create {'V_logged_h_bytes': np.float64(2.7705), 'V_logged_h_count': np.float64(2.751), 'V_p6_h_bytes': np.float64(2.5922), 'V_p1_h_bytes': np.float64(0.7762), 'reduction_p6_p1_bytes': np.float64(3.3398), 'reduction_p6_p1_count': np.float64(3.3918), 'added_writes_pct_bytes': np.float64(2.4963), 'added_writes_pct_count': np.float64(2.6122), 'copied_frac_logged_bytes': np.float64(0.7242), 'b_sel_after_T1_frac_logged': np.float64(0.0)}
+strict {'V_logged_h_bytes': np.float64(2.8259), 'V_logged_h_count': np.float64(2.8129), 'V_p6_h_bytes': np.float64(2.6293), 'V_p1_h_bytes': np.float64(0.7929), 'reduction_p6_p1_bytes': np.float64(3.3159), 'reduction_p6_p1_count': np.float64(3.3217), 'added_writes_pct_bytes': np.float64(2.494), 'added_writes_pct_count': np.float64(2.3429), 'copied_frac_logged_bytes': np.float64(0.7242), 'b_sel_after_T1_frac_logged': np.float64(0.0)}
+relatime {'V_logged_h_bytes': np.float64(2.794), 'V_logged_h_count': np.float64(2.7909), 'V_p6_h_bytes': np.float64(2.616), 'V_p1_h_bytes': np.float64(0.7885), 'reduction_p6_p1_bytes': np.float64(3.3176), 'reduction_p6_p1_count': np.float64(3.3378), 'added_writes_pct_bytes': np.float64(2.4942), 'added_writes_pct_count': np.float64(2.341), 'copied_frac_logged_bytes': np.float64(0.7242), 'b_sel_after_T1_frac_logged': np.float64(0.0)}
+done 67s

@@ -1,0 +1,20 @@
+240 files
+(12929299, 11)
+t           object
+ev        category
+key            str
+size        object
+nlink       object
+ext            str
+prefix         str
+node           str
+excl        object
+atime       object
+mtime       object
+dtype: object
+node
+U    12929299
+Name: count, dtype: int64
+excl
+0    12929299
+Name: count, dtype: int64

@@ -1,0 +1,92 @@
+{
+ "audit_records": {
+  "by_extraction_B": {
+   "multi_fs": 5.574868741,
+   "multi_fs_w2": 3.077582183,
+   "multi_fs_w3": 9.229367469
+  },
+  "first_month_with_lookback_distinct_B": 8.638613923,
+  "all_distinct_B": 16.321831037,
+  "records_per_s_per_process": 61456.72825347292,
+  "kept_share": 0.02424217529072408
+ },
+ "versions_W1": {
+  "share_selected_bytes_no_copy": 0.06850769072523168,
+  "share_selected_files_no_copy": 0.000844968116042288,
+  "TB_no_copy": 61.614942282731,
+  "codes": {
+   "fail:0x80C1000E": 1.0
+  },
+  "outcome_share_bytes": {
+   "later12": 0.008172406291178646,
+   "later3": 0.9549709129452579,
+   "none": 0.03685668076356339
+  },
+  "h_to_later_first_copy_mean": 14.085919601953202,
+  "p50": 7.5,
+  "mean_h_selection_to_first_copy_all_selected": 1.6962706441681183,
+  "mean_h_selection_to_first_copy_copied_versions": 0.2159118331232531
+ },
+ "versions_W3": {
+  "share_selected_bytes_no_copy": 0.07964276269238617,
+  "share_selected_files_no_copy": 0.0012696805076760187,
+  "TB_no_copy": 36.823389576228,
+  "codes": {
+   "fail:0x80C1000E": 1.0
+  },
+  "outcome_share_bytes": {
+   "later12": 0.021794493275928587,
+   "later3": 0.9624947765729156,
+   "none": 0.01571073015115576
+  },
+  "h_to_later_first_copy_mean": 7.211711923942425,
+  "p50": 5.5,
+  "mean_h_selection_to_first_copy_all_selected": 1.494815362998595,
+  "mean_h_selection_to_first_copy_copied_versions": 0.18906708513994136
+ },
+ "write_rules": {
+  "create": {
+   "fold_selection": 3.3837286036954994,
+   "TB_6h": 4.081451096375355,
+   "TB_1h": 1.2061993068586665,
+   "fold_6h_4h": 1.3868092783621822,
+   "TB_6h_first_copy": 4.328212742403306,
+   "TB_1h_first_copy": 1.4602877693446568,
+   "fold_first_copy": 2.963945075254384,
+   "fold_count": 3.4268115029371295,
+   "added_writes_pct_bytes": 2.9691877064274674
+  },
+  "write1": {
+   "fold_selection": 2.5959589768713447,
+   "TB_6h": 4.656098369475433,
+   "TB_1h": 1.7935947412724422,
+   "fold_6h_4h": 1.320540834163695,
+   "TB_6h_first_copy": 4.902210339183797,
+   "TB_1h_first_copy": 2.046946745621757,
+   "fold_first_copy": 2.39488904617045,
+   "fold_count": 3.368925687914159,
+   "added_writes_pct_bytes": 2.941764534870406
+  },
+  "write": {
+   "fold_selection": 1.946365002771723,
+   "TB_6h": 5.845215778931145,
+   "TB_1h": 3.00314471880005,
+   "fold_6h_4h": 1.2378863584473139,
+   "TB_6h_first_copy": 6.089817847444551,
+   "TB_1h_first_copy": 3.254774694437311,
+   "fold_first_copy": 1.8710412913841845,
+   "fold_count": 3.140221695642681,
+   "added_writes_pct_bytes": 2.8732002008679425
+  },
+  "check_share_copied_bytes_written_after_selection": {
+   "first_close": 0.04382079937302667,
+   "last_close": 0.08014111673866298,
+   "library_logs_W1": 0.06850769072523168
+  }
+ },
+ "bound_change": {
+  "bound_ratio": 1.3635044029380583,
+  "model_ratio": 1.349808362805463,
+  "bound_over_model": 1.010146655266033
+ }
+}

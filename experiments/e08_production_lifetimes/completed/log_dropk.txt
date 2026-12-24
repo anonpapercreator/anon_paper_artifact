@@ -1,0 +1,11 @@
+drop top- 0 bytes: prod C 0.963 V 3.41 h | 1h C 0.984 V 0.99 | V ratio 3.45 C inc 2.16% | S(28d) 0.721 | TB 143.0
+drop top- 0 count: prod C 0.893 V 3.19 h | 1h C 0.930 V 0.94 | V ratio 3.38 C inc 4.13% | S(28d) 0.831 | TB 143.0
+drop top- 1 bytes: prod C 0.955 V 3.39 h | 1h C 0.980 V 0.99 | V ratio 3.43 C inc 2.57% | S(28d) 0.712 | TB 111.3
+drop top- 1 count: prod C 0.893 V 3.19 h | 1h C 0.930 V 0.94 | V ratio 3.38 C inc 4.13% | S(28d) 0.831 | TB 111.3
+drop top- 5 bytes: prod C 0.929 V 3.32 h | 1h C 0.963 V 0.97 | V ratio 3.41 C inc 3.65% | S(28d) 0.867 | TB 46.8
+drop top- 5 count: prod C 0.886 V 3.15 h | 1h C 0.916 V 0.93 | V ratio 3.38 C inc 3.46% | S(28d) 0.836 | TB 46.8
+drop top-10 bytes: prod C 0.966 V 3.40 h | 1h C 0.976 V 0.98 | V ratio 3.47 C inc 1.00% | S(28d) 0.933 | TB 38.8
+drop top-10 count: prod C 0.888 V 3.15 h | 1h C 0.918 V 0.93 | V ratio 3.38 C inc 3.41% | S(28d) 0.841 | TB 38.8
+count equal-V fixed delay a=3.48 h, C 0.8981 vs sweep 0.8928: +0.59%
+bytes equal-V fixed delay a=3.49 h, C 0.9628 vs sweep 0.9630: -0.02%
+TB dying in (30m,28d]: 32.614301043579 share 0.22805651619330544

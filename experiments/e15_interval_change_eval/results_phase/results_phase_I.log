@@ -1,0 +1,42 @@
+{
+ "label": "I",
+ "fs": "I",
+ "offsets": 72,
+ "mean_W3_interval_h": 4.239419789612097,
+ "bytes": {
+  "V_act_h": 3.335843875673487,
+  "V_shift_mean_h": 2.5114468859355026,
+  "V_shift_p2.5_p97.5_h": [
+   1.5876880672169136,
+   3.2734582275586024
+  ],
+  "share_of_offsets_with_V_at_least_V_act": 0.013888888888888888,
+  "C_act": 0.9283384103510682,
+  "C_shift_mean": 0.9378100331884318,
+  "R_phase_averaged": 1.3642664445661177,
+  "R_range_over_offsets": [
+   1.027111232266567,
+   2.25937145119723
+  ],
+  "dC_phase_averaged_pct": 0.41503362184232007,
+  "V_shift_mean_over_model": 0.9943693365241812
+ },
+ "count": {
+  "V_act_h": 2.8535821657349367,
+  "V_shift_mean_h": 2.511108613150721,
+  "V_shift_p2.5_p97.5_h": [
+   1.919383875791773,
+   2.877428475989919
+  ],
+  "share_of_offsets_with_V_at_least_V_act": 0.09722222222222222,
+  "C_act": 0.7536338444968744,
+  "C_shift_mean": 0.751999041753963,
+  "R_phase_averaged": 1.1204069957919722,
+  "R_range_over_offsets": [
+   0.9695677910981161,
+   1.5089403529082823
+  ],
+  "dC_phase_averaged_pct": 0.26435435157123877,
+  "V_shift_mean_over_model": 1.2010975701023165
+ }
+}

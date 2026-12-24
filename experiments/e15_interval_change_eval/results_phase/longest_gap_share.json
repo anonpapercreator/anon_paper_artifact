@@ -1,0 +1,51 @@
+{
+ "A": {
+  "gap_start": "2026-11-12 01:56",
+  "gap_h": 11.75,
+  "gap_share_of_window": 0.0163,
+  "files_due_in_gap": 0.0149,
+  "bytes_due_in_gap": 0.0139
+ },
+ "D": {
+  "gap_start": "2026-11-12 05:37",
+  "gap_h": 8.84,
+  "gap_share_of_window": 0.0123,
+  "files_due_in_gap": 0.0081,
+  "bytes_due_in_gap": 0.0154
+ },
+ "E": {
+  "gap_start": "2026-11-12 05:57",
+  "gap_h": 8.78,
+  "gap_share_of_window": 0.0123,
+  "files_due_in_gap": 0.2898,
+  "bytes_due_in_gap": 0.0024
+ },
+ "F": {
+  "gap_start": "2026-11-12 01:44",
+  "gap_h": 13.47,
+  "gap_share_of_window": 0.0188,
+  "files_due_in_gap": 0.0061,
+  "bytes_due_in_gap": 0.0292
+ },
+ "G": {
+  "gap_start": "2026-11-12 02:08",
+  "gap_h": 11.75,
+  "gap_share_of_window": 0.0164,
+  "files_due_in_gap": 0.0192,
+  "bytes_due_in_gap": 0.0884
+ },
+ "H": {
+  "gap_start": "2026-11-12 05:43",
+  "gap_h": 9.16,
+  "gap_share_of_window": 0.0128,
+  "files_due_in_gap": 0.0465,
+  "bytes_due_in_gap": 0.0082
+ },
+ "I": {
+  "gap_start": "2026-11-12 02:01",
+  "gap_h": 12.05,
+  "gap_share_of_window": 0.0168,
+  "files_due_in_gap": 0.2659,
+  "bytes_due_in_gap": 0.0061
+ }
+}
