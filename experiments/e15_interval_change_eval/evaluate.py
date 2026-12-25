@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'e13_lifecycle_classes'))
 sys.path.insert(0, HERE)
 import pipeline as P          # noqa: E402
 import classes as C13         # noqa: E402
-from predict import runs_from_logs, model, A_THR, H, W1   # noqa: E402  (same model code as the predictions)
+from predict import runs_from_logs, model, A_THR, H, W1, WINDOWS   # noqa: E402  (same model code as the predictions)
 
 T0 = pd.Timestamp('2026-10-21').timestamp(); T1 = pd.Timestamp('2026-11-20').timestamp()
 P.T0, P.T1 = T0, T1                     # the e10 loader and lifecycle code read these
@@ -71,6 +71,9 @@ def one_fs(a):
 
     cut = min(T1 - A_THR - 6.5 * H, win.max() - A_THR)        # every included file is due before the last run
     tc_all = L.tc.to_numpy(); inc = tc_all <= cut
+    if a.exclude_birth_day:       # exploratory (Amendment 2, item 5): drop files created on one UTC day
+        d0 = pd.Timestamp(a.exclude_birth_day).timestamp()
+        inc &= ~((tc_all >= d0) & (tc_all < d0 + 86400))
     tc = tc_all[inc]; b = b_all[inc]; pid = pid_all[inc]
     death = np.where(st_all[inc] == 'censored', np.inf, tc + L.T_hi.to_numpy()[inc])
     due = tc + A_THR
@@ -108,6 +111,7 @@ def one_fs(a):
            'rclose_in_window': n_rclose, 'lifecycles': int(n_all), 'replayed': int(inc.sum()),
            'TB_replayed': float(b.sum() / 1e12), 'birth_cutoff_utc': str(pd.Timestamp(cut, unit='s')),
            'W3_runs': int(len(win)), 'W3_mean_interval_h': float(P_win.mean() / H), 'p_pre_h': p_pre / H,
+           'window': a.window, 'excluded_birth_day': a.exclude_birth_day,
            'directory_trees': NP, 'reps': a.reps, 'seed': a.seed,
            'act': dict(zip(['C_bytes', 'V_h_bytes', 'C_count', 'V_h_count'], map(float, oa))),
            'cf': dict(zip(['C_bytes', 'V_h_bytes', 'C_count', 'V_h_count'], map(float, oc))),
@@ -202,5 +206,8 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True); ap.add_argument('--reps', type=int, default=400)
     ap.add_argument('--seed', type=int, default=15); ap.add_argument('--pool', action='store_true')
     ap.add_argument('--pred'); ap.add_argument('--pred-orig')
+    ap.add_argument('--window', choices=('w3', 'w4'), default='w3', help='w4: Amendment 2 (records 2026-11-20 to 2026-12-20 UTC)')
+    ap.add_argument('--exclude-birth-day', help='exploratory: drop files created on this UTC day (YYYY-MM-DD)')
     a = ap.parse_args()
+    T0, T1 = WINDOWS[a.window]; P.T0, P.T1 = T0, T1   # the W3 values unless --window w4
     pool(a) if a.pool else one_fs(a)

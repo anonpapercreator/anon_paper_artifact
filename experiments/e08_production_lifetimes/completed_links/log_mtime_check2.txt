@@ -1,0 +1,7 @@
+deaths matched 759168 of 759168
+quantiles (days): {0.01: -908.03, 0.05: -136.62, 0.1: -82.32, 0.2: -37.22, 0.25: -32.88, 0.5: -0.0}
+share mtime >= 0.041666666666666664 d before create: 0.3631
+share mtime >= 1 d before create: 0.3219
+share mtime >= 7 d before create: 0.2930
+share mtime >= 37 d before create: 0.2424
+share mtime >= 365 d before create: 0.0439

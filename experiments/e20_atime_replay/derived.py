@@ -57,7 +57,7 @@ for w, agg, ver in (('W1', 'agg_full_w1.tsv.gz', 'ver_w1.tsv.gz'), ('W3', 'agg_f
                             'mean_h_selection_to_first_copy_copied_versions': float(np.average(F[F.ngroups == 3].d1_h, weights=F[F.ngroups == 3].bytes))}
 
 # 3. write rules
-S = json.load(open(os.path.join(HERE, 'results', 'e20_tw_w1.json')))['summary']; T1 = out['versions_W1']['mean_h_selection_to_first_copy_copied_versions']
+S = json.load(open(os.environ.get('E20_TW', os.path.join(HERE, 'results', 'e20_tw_w1.json'))))['summary']; T1 = out['versions_W1']['mean_h_selection_to_first_copy_copied_versions']
 out['write_rules'] = {}
 for r in ('create', 'write1', 'write'):
     s = S[r]; rate = s['TB_per_h']; v6, v1, v4 = s['V_p6_h_bytes'], s['V_p1_h_bytes'], s['V_p4_h_bytes']; c6, c1 = s['C_p6_bytes'], s['C_p1_bytes']

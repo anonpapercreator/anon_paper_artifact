@@ -8,7 +8,7 @@ import glob, json, os, re, sys
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed')
+RES = os.environ.get('E10_RES', os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed'))
 LOG = 'data/policy_log/policy_log.txt'
 T0 = pd.Timestamp('2026-08-28', tz='UTC'); T1 = T0 + pd.Timedelta(days=30)
 LAB = {'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D', 'E': 'E', 'F': 'F', 'G': 'G', 'H': 'H', 'I': 'I'}

@@ -86,13 +86,13 @@ for lab, fs in FS:
         return np.array([Cb, Vb, Cc, Vc])
 
     pm = mod(np.ones(len(b_all)))
-    pub = json.load(open(os.path.join(E15, 'results_eval', f'{lab}_outcomes.json')))
+    pub = json.load(open(os.path.join(E15, os.environ.get('E15_EVAL', 'results_eval'), f'{lab}_outcomes.json')))
     K4 = ['C_bytes', 'V_h_bytes', 'C_count', 'V_h_count']
     checks[lab] = {'act': [fr(S_act.sum(1)).tolist(), [pub['act'][k] for k in K4]],
                    'cf': [fr(S_cf.sum(1)).tolist(), [pub['cf'][k] for k in K4]],
                    'model': [pm.tolist(), [pub['model_W3'][k] for k in K4]]}
     # tree-only: the e15 draws (seed 15, one generator per file system); check the first replicates exactly
-    Z = np.load(os.path.join(E15, 'results_eval', f'{lab}_reps.npz'))
+    Z = np.load(os.path.join(E15, os.environ.get('E15_EVAL', 'results_eval'), f'{lab}_reps.npz'))
     rng = np.random.default_rng(15); trees = []
     for r in range(max(a.reps, 10)):
         trees.append(rng.multinomial(NP, np.full(NP, 1 / NP)).astype(float))
@@ -138,7 +138,7 @@ for unit, ls in [('pooled', PRIMARY)] + [(l, [l]) for l, _ in FS]:
                  'ci95': {dn: {k: [float(np.percentile(v[:, j], 2.5)), float(np.percentile(v[:, j], 97.5))] for j, k in enumerate(KEYS)} for dn, v in reps.items()}}
     if unit == 'pooled':
         np.savez(os.path.join(a.cache, 'w3_pooled_reps.npz'), **reps)
-pubp = json.load(open(os.path.join(E15, 'results_eval', 'outcomes.json')))['units']['pooled']
+pubp = json.load(open(os.path.join(E15, os.environ.get('E15_EVAL', 'results_eval'), 'outcomes.json')))['units']['pooled']
 checks['pooled_tree_ci_vs_e15'] = {wn: {k: [res['pooled']['ci95']['tree'][f'{k}_{wn}'], pubp[wn][f'{k}_ci95']]
                                         for k in ('R_real', 'dC_real_pct', 'V_act_over_model', 'C_act_over_model')} for wn in ('bytes', 'count')}
 x = np.concatenate([p[0] for p in dl]); w = np.concatenate([p[1] for p in dl])

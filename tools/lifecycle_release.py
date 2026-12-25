@@ -7,9 +7,10 @@ directory tree as an index. load() restores the column names and units of the an
   tw, tw1 (s, UTC epoch; first month, A to I), nread (first month, A and D to I).
 
 `python3 tools/lifecycle_release.py materialise` writes, from the repository root:
-  experiments/e10_multi_fs/results_completed/<L>_lifecycles.parquet   (first month, twelve file systems)
+  experiments/e10_multi_fs/results_completed_links/<L>_lifecycles.parquet   (first month, twelve file systems)
   cache/e20/<L>_tw.parquet, cache/e20/<L>_lifecycles.parquet, cache/e20/<L>_reads.parquet
-  cache/e17/<L>_w3_lifecycles.parquet                                   (post-change month, A to I)
+  cache/e17/<L>_w3_lifecycles.parquet                                   (post-change month, A to I, registered pipeline)
+  cache/e17_links/<L>_w3_lifecycles.parquet                             (post-change month, with the rule for hard links)
 Rows are in order of creation time. The analyses do not depend on row order.
 """
 import os, sys
@@ -33,7 +34,7 @@ def load(path):
 
 def materialise():
     d = os.path.join(ROOT, 'data')
-    out10 = os.path.join(ROOT, 'experiments', 'e10_multi_fs', 'results_completed'); os.makedirs(out10, exist_ok=True)
+    out10 = os.path.join(ROOT, 'experiments', 'e10_multi_fs', 'results_completed_links'); os.makedirs(out10, exist_ok=True)
     c20 = os.path.join(ROOT, 'cache', 'e20'); c17 = os.path.join(ROOT, 'cache', 'e17'); os.makedirs(c20, exist_ok=True); os.makedirs(c17, exist_ok=True)
     for f in sorted(os.listdir(os.path.join(d, 'lifecycles', 'aug_sep'))):
         lab = f[:-8]; L = load(os.path.join(d, 'lifecycles', 'aug_sep', f))
@@ -46,10 +47,12 @@ def materialise():
             L[['tc', 'T_hi', 'T_lo', 'status', 'bytes', 'prefix', 'nread']].assign(nread=L.nread.astype(np.int64)).to_parquet(os.path.join(c20, f'{lab}_lifecycles.parquet'))
             pd.DataFrame({'lid': R.row.to_numpy().astype(np.int64), 't': L.tc.to_numpy()[R.row.to_numpy()] + R.offset_us.to_numpy() / 1e6}).to_parquet(os.path.join(c20, f'{lab}_reads.parquet'))
         print('aug_sep', lab, len(L), flush=True)
-    for f in sorted(os.listdir(os.path.join(d, 'lifecycles', 'oct_nov'))):
-        lab = f[:-8]; L = load(os.path.join(d, 'lifecycles', 'oct_nov', f))
-        L[['tc', 'T_hi', 'status', 'bytes', 'prefix']].to_parquet(os.path.join(c17, f'{lab}_w3_lifecycles.parquet'))
-        print('oct_nov', lab, len(L), flush=True)
+    for sub, c in (('oct_nov', c17), ('oct_nov_links', c17 + '_links')):
+        os.makedirs(c, exist_ok=True)
+        for f in sorted(os.listdir(os.path.join(d, 'lifecycles', sub))):
+            lab = f[:-8]; L = load(os.path.join(d, 'lifecycles', sub, f))
+            L[['tc', 'T_hi', 'status', 'bytes', 'prefix']].to_parquet(os.path.join(c, f'{lab}_w3_lifecycles.parquet'))
+            print(sub, lab, len(L), flush=True)
 
 
 if __name__ == '__main__' and sys.argv[1:] == ['materialise']:

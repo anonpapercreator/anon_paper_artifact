@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'e10_multi_fs'))
 import pipeline as P   # noqa: E402
 
-D = 'RAW_EXTRACTS/w1c'; RES = os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed')
+D = 'RAW_EXTRACTS/w1c'; RES = os.environ.get('E10_RES', os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed'))
 FS = {'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D', 'E': 'E', 'F': 'F',
       'G': 'G', 'H': 'H', 'I': 'I'}
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)

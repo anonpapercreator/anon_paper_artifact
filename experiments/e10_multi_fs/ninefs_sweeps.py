@@ -21,7 +21,7 @@ p_grid = np.round(np.r_[0, np.arange(1, 49) * 0.25], 4) * H
 a_grid = np.unique(np.r_[0, np.geomspace(60, 7 * 86400, 80), 30 * M])
 TP = {'p_h': p_grid / H}; TA = {'a_h': a_grid / H}; prod = {}
 for fs in 'ABCDEFGHI':
-    L = load(os.path.join(ROOT, 'data', 'lifecycles', 'aug_sep', f'{fs}.parquet'))
+    L = load(os.path.join(os.environ.get('REL_ROOT', os.path.join(ROOT, 'data')), 'lifecycles', 'aug_sep', f'{fs}.parquet'))
     E = (L.status.astype(str) != 'censored').to_numpy().astype(float)
     S = P.KM(L.T_hi.to_numpy(), E).S(L.bytes.to_numpy()); del L
     TP[f'V_{fs}'] = [P.CV(S, 30 * M, p)[1] for p in p_grid]

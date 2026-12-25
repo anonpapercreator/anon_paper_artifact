@@ -148,3 +148,51 @@ Code and results: `experiments/e19_protection_delay` (versions.py) and `experime
 3. Reason B and C had no registered prediction (recorded December 23, 2026): when the plan was written, the first-window
    user-node audit logs of B and C, which hold their read closes, were offline on tape (project runbook of the reads
    extraction, December 20 to 21, 2026), so their first-month extracts with reads were not available.
+
+## Amendment 2 (December 25, 2026, 11:04 local time; before any W4 audit record is extracted or read)
+
+Context. W4 was named in Sections 3 and 8 as a secondary window but was not analysed when the W3 outcomes
+were reported (December 22). This amendment fixes how W4 is evaluated. It is written after the W3 outcomes
+were seen; it changes nothing for W3.
+
+1. Window. Records timed from 2026-11-20 00:00 to 2026-12-20 00:00 UTC (the W3 convention for t0 and t1).
+2. Extracts, with the 31-day lookback of Amendment 1 (directories 2026-10-20 to 2026-12-19):
+   - directories 2026-10-20 to 2026-11-19: the W3 extracts (data repository commit 0b74d17). The reducer
+     keeps every record of each audit file whatever its time, and these extracts were written from
+     2026-12-21 22:19 to 2026-12-22 10:07 UTC (file times in the tars), after the end of W4;
+   - directories 2026-11-20 to 2026-12-19: a new extraction on the same host with the same reducer,
+     key file, prefix depth, exclusions and `--reads` as W3.
+   Records timed in W4 are kept, and a record that appears in both extracts is counted once.
+3. Predictions. Section 5 with the W4 intervals of the policy log as the post-change intervals
+   (`predict.py --window w4`, output `results_w4_pred/`), from W1 only, computed and committed before the
+   new extraction is read.
+4. Outcomes and criteria. O1 to O3 and H1 to H3 as in Sections 6 and 7, with W4 in place of W3, for the
+   seven primary file systems and pooled; B and C exploratory. Coverage: user-node records on every day of W4.
+   W4 results are secondary and are reported in full whatever they show.
+5. Not registered. A sensitivity analysis of W3 that drops files created on November 12, 2026 (UTC), when
+   the policy engine submitted nothing for 7.5 hours, is exploratory.
+   Correction (December 25, 2026, before any W4 audit record is read): item 2 first gave the latest record
+   time as the reason the W3 extracts cover W4. On D and F the latest records are earlier
+   (December 17 and November 19) because their audit files closed earlier. The reason is the time of
+   extraction, as item 2 now states.
+
+## Amendment 3 (December 25, 2026, 11:32 local time; before any W4 audit record is extracted or read)
+
+Finding. A program that writes a file under a temporary name and then adds its final name as a hard link produces,
+on the same inode, CREATE, WCLOSE, CREATE (the link) and UNLINK of the temporary name at link count 2. The lifecycle
+code of e10 treats the second CREATE as inode reuse: it ends the first lifecycle as an inferred deletion and starts a
+new one. On F in W1, 414,288 inodes show this pattern, about 19 TB of written data is counted twice, and the first
+copy is counted as deleted within a second. Exposure ratios between policies should change little, because the false
+lifecycle is never copied and has almost no exposure. Written volume and the shares of data deleted are inflated.
+
+Rule (pipeline.merge_links, environment variable HSM_LINKS=1). A lifecycle whose inode shows an unlink at link
+count 2 or more, and whose predecessor on the same inode has no recorded deletion, continues the predecessor's file:
+the two are merged, with the creation time and tree of the first, the end of the last and the largest size. A link
+count of 2 at an unlink shows that the earlier file still had a name.
+
+Reporting.
+1. The W3 outcomes of December 22 (rule off) stand as registered and are reported as such.
+2. Predictions and outcomes are recomputed with the rule for W3 and W4. W4 predictions with the rule are computed
+   from W1 and committed before the W4 extraction is read. H1 to H3 are evaluated both ways for W3 and W4.
+3. Every other number in the paper is recomputed with the rule. The paper states which W3 numbers are the registered
+   ones.

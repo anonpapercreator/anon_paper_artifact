@@ -40,8 +40,12 @@ for fs in FS:
     e = pd.read_parquet(os.path.join(e18, f'{fs}_lifecycles_reads.parquet'), columns=['tc', 'bytes', 'nread'])
     ok = len(e) == len(X) and np.isclose(e.bytes.sum(), X.bytes.sum()) and int(e.nread.sum()) == int(X.nread.sum()) \
         and np.array_equal(e.nread.to_numpy(), X.nread.to_numpy()) and np.array_equal(e.tc.to_numpy(), X.tc.to_numpy())
-    print(fs, len(X), 'reads', len(lid), 'CHECK vs e18', 'PASS' if ok else 'FAIL', f'{time.time() - t0:.0f}s', flush=True)
-    if not ok: sys.exit('differs from e18')
+    if os.environ.get('HSM_LINKS', '0') == '1':   # e15 Amendment 3: e18 was built without the link rule
+        ok = len(X) == len(pd.read_parquet(os.path.join(os.environ['E10_RES'], f"{fs.upper()}_lifecycles.parquet"), columns=['tc']))
+        print(fs, len(X), 'reads', len(lid), 'CHECK vs e10 (links) row count', 'PASS' if ok else 'FAIL', f'{time.time() - t0:.0f}s', flush=True)
+    else:
+        print(fs, len(X), 'reads', len(lid), 'CHECK vs e18', 'PASS' if ok else 'FAIL', f'{time.time() - t0:.0f}s', flush=True)
+    if not ok: sys.exit('differs from the reference lifecycles')
     X.to_parquet(fl)
     o = np.lexsort((tr, lid))
     pd.DataFrame({'lid': lid[o], 't': tr[o]}).to_parquet(fr)

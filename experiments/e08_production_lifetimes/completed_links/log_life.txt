@@ -1,0 +1,3 @@
+5317008 {'censored': 4446336, 'death': 759168, 'reuse': 111504}
+bytes by status TB: {'censored': 108.723, 'death': 28.646, 'reuse': 5.223}
+zero-byte share: 0.122 total TB 142.59

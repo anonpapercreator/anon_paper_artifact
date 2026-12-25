@@ -13,10 +13,10 @@ T['fs'] = T.mount.fillna('').str.replace('/gpfs/', '', regex=False).str.upper()
 W = T[(T.day >= '2026-08-28') & (T.day <= '2026-09-26')]; nd = W.day.nunique(); assert nd == 30
 print('TB/day, all file systems, by copy group and kind:\n', W.groupby(['group', 'kind']).bytes_moved.sum().div(1e12 * nd).round(3))
 f = W[W.kind == 'file']; per = f[f.fs.isin(LAB)].groupby(['fs', 'group']).bytes_moved.sum().unstack().div(1e12 * nd)
-e12 = json.load(open(os.path.join(EXP, 'e12_trace_replay', 'e12_replay_all_completed.json')))['units']
+e12 = json.load(open(os.environ.get('E12_JSON', os.path.join(EXP, 'e12_trace_replay', 'e12_replay_all_completed.json'))))['units']
 rows = []
 for fs, lab in LAB.items():
-    r = json.load(open(os.path.join(EXP, 'e10_multi_fs', 'results_completed', f'{fs}_results.json')))
+    r = json.load(open(os.path.join(os.environ.get('E10_RES', os.path.join(EXP, 'e10_multi_fs', 'results_completed')), f'{fs}_results.json')))
     C = e12[lab]['ACT']['C_bytes']['replay']; pred = C * r['TB_written'] / 30
     rows.append(dict(fs=lab, TB_written_day=r['TB_written'] / 30, C_replay=C, pred_TB_day=pred, t1a=per.loc[fs, 't1a'],
                      t1b=per.loc[fs, 't1b'], zw=per.loc[fs, 'zw'], ratio_t1a=per.loc[fs, 't1a'] / pred))

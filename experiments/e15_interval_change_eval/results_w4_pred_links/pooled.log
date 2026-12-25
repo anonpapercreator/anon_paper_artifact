@@ -1,0 +1,9 @@
+bytes pooled: V 2.792 -> 2.027 h, R_pred 1.378 [1.366 1.384], dC_pred 0.62% [0.33 1.12]
+count pooled: V 2.865 -> 2.077 h, R_pred 1.380 [1.372 1.385], dC_pred 0.75% [0.29 1.45]
+A p_pre 6.26 h, W4 mean 4.22 h; bytes R 1.382 dC 0.72%; count R 1.374 dC 1.30%
+D p_pre 6.27 h, W4 mean 4.22 h; bytes R 1.336 dC 2.08%; count R 1.367 dC 1.29%
+E p_pre 6.27 h, W4 mean 4.22 h; bytes R 1.389 dC 0.11%; count R 1.387 dC 0.23%
+F p_pre 6.26 h, W4 mean 4.22 h; bytes R 1.390 dC 0.01%; count R 1.390 dC 0.02%
+G p_pre 6.26 h, W4 mean 4.21 h; bytes R 1.391 dC 0.06%; count R 1.390 dC 0.02%
+H p_pre 6.27 h, W4 mean 4.21 h; bytes R 1.392 dC 0.06%; count R 1.392 dC 0.10%
+I p_pre 6.26 h, W4 mean 4.21 h; bytes R 1.389 dC 0.07%; count R 1.389 dC 0.11%

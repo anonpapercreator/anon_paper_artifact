@@ -14,7 +14,7 @@ import pipeline as P      # noqa: E402  (T0, T1 are W1 by default)
 import classes as C13     # noqa: E402
 
 DAY = 86400.0
-D = 'RAW_EXTRACTS/w1_completed'; E13 = os.path.join(HERE, '..', 'e13_lifecycle_classes', 'results_completed')
+D = 'RAW_EXTRACTS/w1_completed'; E13 = os.environ.get('E13_RES', os.path.join(HERE, '..', 'e13_lifecycle_classes', 'results_completed'))
 FS = ['A', 'D', 'E', 'F', 'G', 'H', 'I']
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 for fs in FS:

@@ -1,0 +1,96 @@
+experiments/e20_atime_replay/../e19_protection_delay/analyse.py:36: DtypeWarning: Columns (0: mount) have mixed types. Specify dtype option on import or set low_memory=False.
+  A = pd.read_csv(path, sep='\t')
+experiments/e20_atime_replay/../e19_protection_delay/analyse.py:36: DtypeWarning: Columns (0: mount) have mixed types. Specify dtype option on import or set low_memory=False.
+  A = pd.read_csv(path, sep='\t')
+{
+ "audit_records": {
+  "by_extraction_B": {
+   "multi_fs": 5.574868741,
+   "multi_fs_w2": 3.077582183,
+   "multi_fs_w3": 9.229367469
+  },
+  "first_month_with_lookback_distinct_B": 8.638613923,
+  "all_distinct_B": 16.321831037,
+  "records_per_s_per_process": 61456.72825347292,
+  "kept_share": 0.02424217529072408
+ },
+ "versions_W1": {
+  "share_selected_bytes_no_copy": 0.06850769072523168,
+  "share_selected_files_no_copy": 0.000844968116042288,
+  "TB_no_copy": 61.614942282731,
+  "codes": {
+   "fail:0x80C1000E": 1.0
+  },
+  "outcome_share_bytes": {
+   "later12": 0.008172406291178646,
+   "later3": 0.9549709129452579,
+   "none": 0.03685668076356339
+  },
+  "h_to_later_first_copy_mean": 14.085919601953202,
+  "p50": 7.5,
+  "mean_h_selection_to_first_copy_all_selected": 1.6962706441681183,
+  "mean_h_selection_to_first_copy_copied_versions": 0.2159118331232531
+ },
+ "versions_W3": {
+  "share_selected_bytes_no_copy": 0.07964276269238617,
+  "share_selected_files_no_copy": 0.0012696805076760187,
+  "TB_no_copy": 36.823389576228,
+  "codes": {
+   "fail:0x80C1000E": 1.0
+  },
+  "outcome_share_bytes": {
+   "later12": 0.021794493275928587,
+   "later3": 0.9624947765729156,
+   "none": 0.01571073015115576
+  },
+  "h_to_later_first_copy_mean": 7.211711923942425,
+  "p50": 5.5,
+  "mean_h_selection_to_first_copy_all_selected": 1.494815362998595,
+  "mean_h_selection_to_first_copy_copied_versions": 0.18906708513994136
+ },
+ "write_rules": {
+  "create": {
+   "fold_selection": 3.3912435562800574,
+   "TB_6h": 4.0642026578527,
+   "TB_1h": 1.1984402153382427,
+   "fold_6h_4h": 1.3877352148329718,
+   "TB_6h_first_copy": 4.310183392757198,
+   "TB_1h_first_copy": 1.4512027668086867,
+   "fold_first_copy": 2.9700766090982884,
+   "fold_count": 3.428607873830362,
+   "added_writes_pct_bytes": 2.757051916516695
+  },
+  "write1": {
+   "fold_selection": 2.597917770912525,
+   "TB_6h": 4.642972491298922,
+   "TB_1h": 1.7871899346791358,
+   "fold_6h_4h": 1.3208674160897533,
+   "TB_6h_first_copy": 4.888486151753143,
+   "TB_1h_first_copy": 2.0397358445160876,
+   "fold_first_copy": 2.396627075459813,
+   "fold_count": 3.3706681688677773,
+   "added_writes_pct_bytes": 2.8643006542776295
+  },
+  "write": {
+   "fold_selection": 1.9461886933651422,
+   "TB_6h": 5.832351906136789,
+   "TB_1h": 2.9968070033600425,
+   "fold_6h_4h": 1.2379676627730738,
+   "TB_6h_first_copy": 6.076426594923858,
+   "TB_1h_first_copy": 3.247648276541949,
+   "fold_first_copy": 1.8710236077023565,
+   "fold_count": 3.141584600567078,
+   "added_writes_pct_bytes": 2.77234170755849
+  },
+  "check_share_copied_bytes_written_after_selection": {
+   "first_close": 0.0440045786277509,
+   "last_close": 0.0804307062102208,
+   "library_logs_W1": 0.06850769072523168
+  }
+ },
+ "bound_change": {
+  "bound_ratio": 1.3635044029380583,
+  "model_ratio": 1.349808362805463,
+  "bound_over_model": 1.010146655266033
+ }
+}

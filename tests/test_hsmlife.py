@@ -231,5 +231,5 @@ def test_released_A_reproduces_table4():
     ages = survival.grid(29 * DAY, 60)
     Sb, _ = survival.from_lifecycles(L, ages)
     C6, V6 = model.costs(Sb, ages, 1800, 21600); C1, V1 = model.costs(Sb, ages, 1800, 3600)
-    assert round(C6, 3) == 0.963 and round(V6 / 3600, 2) == 3.41 and round(V1 / 3600, 2) == 0.99
+    assert round(C6, 3) == 0.966 and round(V6 / 3600, 2) == 3.42 and round(V1 / 3600, 2) == 0.99
     assert round(V6 / V1, 2) == 3.45 and round(100 * (C1 / C6 - 1), 1) == 2.2

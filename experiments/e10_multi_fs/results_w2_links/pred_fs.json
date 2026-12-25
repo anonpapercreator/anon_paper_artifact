@@ -1,0 +1,72 @@
+{
+ "D": {
+  "N": 1676756,
+  "N_nonempty": 1370785,
+  "pred_all": 1227934.8867368975,
+  "pred_nonempty": 1122624.248200229,
+  "submitted": 1334692
+ },
+ "F": {
+  "N": 890858,
+  "N_nonempty": 823826,
+  "pred_all": 884200.2542460976,
+  "pred_nonempty": 818431.7757796014,
+  "submitted": 967022
+ },
+ "J": {
+  "N": 7802,
+  "N_nonempty": 7711,
+  "pred_all": 7802.0,
+  "pred_nonempty": 7711.0,
+  "submitted": 0
+ },
+ "E": {
+  "N": 1864907,
+  "N_nonempty": 1698506,
+  "pred_all": 1707807.8952190522,
+  "pred_nonempty": 1545572.0438833234,
+  "submitted": 1894056
+ },
+ "G": {
+  "N": 1453798,
+  "N_nonempty": 992636,
+  "pred_all": 926259.0342394054,
+  "pred_nonempty": 868345.0478757123,
+  "submitted": 963328
+ },
+ "A": {
+  "N": 6065343,
+  "N_nonempty": 5446490,
+  "pred_all": 4148625.1544320434,
+  "pred_nonempty": 3677620.3681568624,
+  "submitted": 4276692
+ },
+ "I": {
+  "N": 1547398,
+  "N_nonempty": 1490645,
+  "pred_all": 1101555.608176805,
+  "pred_nonempty": 1049920.5523205504,
+  "submitted": 1130400
+ },
+ "H": {
+  "N": 586646,
+  "N_nonempty": 505886,
+  "pred_all": 560123.859096711,
+  "pred_nonempty": 482541.365447652,
+  "submitted": 651749
+ },
+ "B": {
+  "N": 5576563,
+  "N_nonempty": 5182814,
+  "pred_all": 5291307.77173394,
+  "pred_nonempty": 4942561.28559056,
+  "submitted": 5446587
+ },
+ "K": {
+  "N": 675149,
+  "N_nonempty": 145865,
+  "pred_all": 675148.0000000049,
+  "pred_nonempty": 145865.0,
+  "submitted": 1088871
+ }
+}

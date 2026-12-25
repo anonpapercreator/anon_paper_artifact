@@ -91,3 +91,18 @@ The shifted runs impose a uniform phase, which is assumption (A3), so this agree
 explain the failure of H3 (ANALYSIS_PLAN.md, Note 1). By count, a single 7.5-hour pause of the policy engine
 coincided with bursts of small files on E and I. The model assumes that file creation is independent of the runs,
 and these results depart from that assumption.
+
+## Exploratory: files created on 12 November left out (December 24, 2026)
+
+`evaluate.py --exclude-birth-day 2026-11-12` on the released data with the registered pipeline and predictions
+(`results_sens_nov12/` in the artifact). Pooled over A and D to I: by volume R 1.324 (1.254 to 1.375), H1 met;
+dC 0.64% (0.04 to 1.68); V / V_model 1.020 (0.982 to 1.075), H3 failed. By count R 1.365 (1.271 to 1.435), H1 met.
+On every file system the registered outcome of I is reproduced to 1e-12 without the exclusion (regression check).
+
+## Amendment 3 outcomes: the rule for hard links (December 25, 2026)
+
+Predictions and outcomes both with `HSM_LINKS=1` (`results_amended_links/`, `results_eval_links/`). Pooled over A
+and D to I, by volume: R 1.290 (1.225 to 1.347) against R_pred 1.350, H1 met; dC 0.53% (-0.08 to 1.62) against
+0.59%, H2 met; V / V_model 1.046 (1.005 to 1.096), H3 failed. By count: R 1.175 (0.998 to 1.384), H1 failed.
+Per file system, only one test changes: on I the predicted dC falls from 0.53% to 0.07%, so H2a is met (realised
+-0.60%). The registered outcomes (`results_eval/`) remain the primary result.

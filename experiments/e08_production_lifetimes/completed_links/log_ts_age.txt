@@ -1,0 +1,5 @@
+mtime: files 4643364; timestamp predates creation by >30 min: count 0.397, bytes 0.137
+   predates creation by >1 day: count 0.322, bytes 0.077
+atime: files 4643364; timestamp predates creation by >30 min: count 0.000, bytes 0.002
+   predates creation by >1 day: count 0.000, bytes 0.000
+lifecycles with a write-close within 1 day: 4643364 of 5317008

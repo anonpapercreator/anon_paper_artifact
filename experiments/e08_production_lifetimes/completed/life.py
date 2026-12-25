@@ -24,9 +24,19 @@ tlast=np.full(n,-np.inf); np.maximum.at(tlast,lc,tt)
 b=np.zeros(n); m=(ee==1)|(ee==2); np.maximum.at(b,lc[m],ss[m])
 lastw=np.full(n,np.nan); w=ee==1; lw=np.full(n,-np.inf); np.maximum.at(lw,lc[w],tt[w])
 ck=np.zeros(n,dtype=np.uint64); ck[lc[ee==0]]=kk[ee==0]
+ln=np.zeros(n,dtype=bool); ln[lc[(ee==2)&(nn>=2)]]=True   # unlink while the inode had 2+ names (e15 Amendment 3)
 ids=np.unique(lc)
 L=pd.DataFrame({'key':ck[ids],'tc':tc[ids],'td':td[ids],'tlast':tlast[ids],'lastw':lw[ids],'bytes':b[ids]})
-L=L.sort_values(['key','tc'],kind='mergesort')
+ln=ln[ids]
+o=np.lexsort((L.tc.to_numpy(),L.key.to_numpy())); L=L.iloc[o].reset_index(drop=True); ln=ln[o]
+import os
+if os.environ.get('HSM_LINKS','0')=='1':   # same rule as e10 pipeline.merge_links
+    k=L.key.to_numpy(); d=L.td.to_numpy()
+    merge=np.r_[False,k[1:]==k[:-1]] & ln & np.r_[False,np.isinf(d[:-1])]
+    g=np.cumsum(~merge)-1
+    L=L.assign(g=g, td=np.where(np.isinf(d),np.nan,d)).groupby('g',sort=True).agg(
+        key=('key','first'),tc=('tc','first'),td=('td','min'),tlast=('tlast','max'),lastw=('lastw','max'),bytes=('bytes','max')).reset_index(drop=True)
+    L['td']=L.td.fillna(np.inf)
 L['tnext']=L.groupby('key').tc.shift(-1)
 L['td']=L.td.replace(np.inf,np.nan); L['lastw']=L.lastw.replace(-np.inf,np.nan)
 # a death after the next CREATE cannot belong to this lifecycle (guard)

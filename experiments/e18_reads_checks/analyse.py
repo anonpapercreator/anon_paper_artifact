@@ -28,7 +28,7 @@ LAB = dict(zip(FS, 'ADEFGHI'))
 BANDS = [('all', -1, 28 * DAY), ('lt30m', -1, 30 * M), ('30m_6.5h', 30 * M, 6.5 * H), ('6.5h_1d', 6.5 * H, DAY),
          ('30m_1d', 30 * M, DAY), ('1d_28d', DAY, 28 * DAY)]
 iw = json.load(open(os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed', 'in_window_records.json')))
-e13 = json.load(open(os.path.join(HERE, '..', 'e13_lifecycle_classes', 'results_completed', 'pooled_seven.json')))
+e13 = json.load(open(os.path.join(os.environ.get('E13_RES', os.path.join(HERE, '..', 'e13_lifecycle_classes', 'results_completed')), 'pooled_seven.json')))
 
 parts = []; q = {}
 for i, fs in enumerate(FS):

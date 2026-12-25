@@ -28,6 +28,8 @@ H = 3600.0
 LOG_OFFSET = 0               # the released policy logs are UTC
 W1 = (pd.Timestamp('2026-08-28').timestamp(), pd.Timestamp('2026-09-27').timestamp())
 W3 = (pd.Timestamp('2026-10-21').timestamp(), pd.Timestamp('2026-11-20').timestamp())
+W4 = (pd.Timestamp('2026-11-20').timestamp(), pd.Timestamp('2026-12-20').timestamp())   # Amendment 2
+WINDOWS = {'w3': W3, 'w4': W4}
 PAT1 = re.compile(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d),\d+ .*?[Pp]olicy '?([A-Za-z0-9]+)_migrate_policy'? submitted (\d+|no) records")
 PAT2 = re.compile(r'(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d),\d+ .*"policy_name":"([A-Za-z0-9]+)_migrate_policy".*No records submitted')
 
@@ -56,8 +58,9 @@ def one_fs(a):
     t0 = time.time()
     R = runs_from_logs(a.plog, a.fs)
     r1 = R[(R >= W1[0]) & (R < W1[1])]; p_pre = float(np.diff(r1).mean())
-    r3 = R[(R >= W3[0]) & (R < W3[1])]; P_post = np.diff(r3)
-    assert len(P_post) > 100, f'{a.fs}: too few W3 runs'
+    WP = WINDOWS[a.window]
+    r3 = R[(R >= WP[0]) & (R < WP[1])]; P_post = np.diff(r3)
+    assert len(P_post) > 100, f'{a.fs}: too few {a.window} runs'
     assert P_post.max() < P.HOR - A_THR, 'interval beyond the survival horizon'
 
     A, dropped, nfiles, nrec = C13.load(a.inp)
@@ -93,9 +96,10 @@ def one_fs(a):
     os.makedirs(a.out, exist_ok=True)
     np.savez(os.path.join(a.out, f'{a.label}_reps.npz'), bytes=np.array(reps['bytes']), count=np.array(reps['count']))
     out = {'label': a.label, 'fs': a.fs, 'lifecycles': int(len(L)), 'TB_written_W1': float(b.sum() / 1e12),
-           'W1_runs': int(len(r1)), 'p_pre_h': p_pre / H, 'W3_runs': int(len(r3)),
-           'W3_mean_interval_h': float(P_post.mean() / H),
-           'W3_mean_wait_h': float((P_post ** 2).mean() / (2 * P_post.mean()) / H),
+           'W1_runs': int(len(r1)), 'p_pre_h': p_pre / H, 'post_window': a.window,
+           f'{a.window.upper()}_runs': int(len(r3)),
+           f'{a.window.upper()}_mean_interval_h': float(P_post.mean() / H),
+           f'{a.window.upper()}_mean_wait_h': float((P_post ** 2).mean() / (2 * P_post.mean()) / H),
            'directory_trees': NP, 'reps': a.reps, 'seed': a.seed, 'completed_W1': bool(a.completed)}
     for wn in ('bytes', 'count'):
         cpre, vpre, cpost, vpost, _ = point[wn]; X = np.array(reps[wn])
@@ -135,7 +139,8 @@ def pool(a):
             o['V_pre_h'], o['V_post_h'], o['R_pred'], np.round(o['R_pred_ci95'], 3),
             o['dC_pred_pct'], np.round(o['dC_pred_pct_ci95'], 2)))
     for p in per:
-        print(p['label'], 'p_pre %.2f h, W3 mean %.2f h;' % (p['p_pre_h'], p['W3_mean_interval_h']),
+        wk = p.get('post_window', 'w3').upper()
+        print(p['label'], 'p_pre %.2f h, %s mean %.2f h;' % (p['p_pre_h'], wk, p[wk + '_mean_interval_h']),
               'bytes R %.3f dC %.2f%%;' % (p['bytes']['R_pred'], p['bytes']['dC_pred_pct']),
               'count R %.3f dC %.2f%%' % (p['count']['R_pred'], p['count']['dC_pred_pct']))
 
@@ -146,6 +151,7 @@ if __name__ == '__main__':
     ap.add_argument('--e10'); ap.add_argument('--plog', action='append', default=[])
     ap.add_argument('--out', required=True); ap.add_argument('--reps', type=int, default=400)
     ap.add_argument('--seed', type=int, default=15); ap.add_argument('--pool', action='store_true')
+    ap.add_argument('--window', choices=('w3', 'w4'), default='w3', help='post-change window of the run intervals (w4: Amendment 2)')
     ap.add_argument('--completed', action='store_true',
                     help='input includes W2-directory records timed in W1 (amendment 1); skips the e10 equality checks')
     a = ap.parse_args()

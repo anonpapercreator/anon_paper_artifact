@@ -63,6 +63,27 @@ def load(d):
     for k in list(A): A[k] = A[k][keep]   # one column at a time to limit peak memory
     return A, int(n0 - keep.sum()), len(fs), nrec
 
+LINKS = os.environ.get('HSM_LINKS', '0') == '1'   # e15 Amendment 3: off reproduces the registered pipeline
+
+
+def merge_links(L, ln):
+    """Amendment 3. A create on an inode whose earlier file has no recorded deletion, followed on that inode by an
+    unlink at link count 2 or more, adds a name (a hard link) to the earlier file: it continues that file. Such a
+    lifecycle is merged into its predecessor (creation time and tree of the first, end of the last, largest size)."""
+    key = L.key.to_numpy(); td = L.td.to_numpy()
+    same = np.r_[False, key[1:] == key[:-1]]
+    prev_alive = np.r_[False, np.isinf(td[:-1]) | np.isnan(td[:-1])]
+    merge = same & ln & prev_alive
+    g = np.cumsum(~merge) - 1
+    tdf = np.where(np.isinf(td), np.nan, td)
+    G = pd.DataFrame({'key': key, 'g': g, 'tc': L.tc.to_numpy(), 'td': tdf, 'tlast': L.tlast.to_numpy(),
+                      'bytes': L.bytes.to_numpy(), 'prefix': L.prefix.to_numpy()})
+    agg = G.groupby('g', sort=True).agg(key=('key', 'first'), tc=('tc', 'first'), td=('td', 'min'),
+                                        tlast=('tlast', 'max'), bytes=('bytes', 'max'), prefix=('prefix', 'first'))
+    agg['td'] = agg.td.fillna(np.inf)
+    return agg.reset_index(drop=True)
+
+
 def lifecycles(A):   # identical logic to e08/life.py; A: dict of in-window arrays (consumed)
     t, key, ev, size, nl, pre = A.pop('t'), A.pop('key'), A.pop('ev'), A.pop('size'), A.pop('nlink'), A.pop('prefix')
     o = np.lexsort((t, key))
@@ -85,10 +106,14 @@ def lifecycles(A):   # identical logic to e08/life.py; A: dict of in-window arra
     tlast = np.full(n, -np.inf); np.maximum.at(tlast, lc, tt)
     b = np.zeros(n); mm = (ee == 1) | (ee == 2); np.maximum.at(b, lc[mm], ss[mm])
     ck = np.zeros(n, dtype=np.uint64); ck[lc[ee == 0]] = kk[ee == 0]
+    ln = np.zeros(n, dtype=bool); ln[lc[(ee == 2) & (nn >= 2)]] = True   # an unlink while the inode had 2+ names
     ids = np.unique(lc); del lc, tt, ee, ss, nn, kk, dm, mm
     L = pd.DataFrame({'key': ck[ids], 'tc': tc[ids], 'td': td[ids], 'tlast': tlast[ids], 'bytes': b[ids], 'prefix': pf[ids]})
+    ln = ln[ids]
     del ck, tc, td, tlast, b, pf, ids
-    L = L.sort_values(['key', 'tc'], kind='mergesort', ignore_index=True)
+    o = np.lexsort((L.tc.to_numpy(), L.key.to_numpy())); L = L.iloc[o].reset_index(drop=True); ln = ln[o]
+    if LINKS:
+        L = merge_links(L, ln)
     L['tnext'] = L.groupby('key').tc.shift(-1)
     L['td'] = L.td.replace(np.inf, np.nan)
     st = np.where(L.td.notna(), 0, np.where(L.tnext.notna(), 1, 2))

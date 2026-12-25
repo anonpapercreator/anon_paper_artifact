@@ -20,7 +20,7 @@ from common import H, DAY, A_THR, runs_with_counts   # noqa: E402
 
 T0 = pd.Timestamp('2026-08-28').timestamp(); T1 = pd.Timestamp('2026-09-27').timestamp()
 LOG = 'data/policy_log/policy_log.txt'
-RES = os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed')
+RES = os.environ.get('E10_RES', os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed'))
 LAB = {'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D', 'E': 'E', 'F': 'F', 'G': 'G', 'H': 'H', 'I': 'I'}
 NPH = 12
 cache, outp = sys.argv[1], sys.argv[2]

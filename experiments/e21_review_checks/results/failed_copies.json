@@ -1,0 +1,32 @@
+{
+ "W1": {
+  "selected_TB": 444.720574325458,
+  "share_selected_version_failed": 0.10573598733170231,
+  "share_no_completed_copy_of_any_version": 0.0014779695628338143,
+  "T_selected_version_h": 0.16283179148978763,
+  "T_later_version_h": 15.92569230229442,
+  "T_all_protected_h": 1.8086688798354105
+ },
+ "W3": {
+  "selected_TB": 462.357009367636,
+  "share_selected_version_failed": 0.07964276269238613,
+  "share_no_completed_copy_of_any_version": 0.0012512459531526146,
+  "T_selected_version_h": 0.1886282886457314,
+  "T_later_version_h": 7.211711923942425,
+  "T_all_protected_h": 0.7398682037160773
+ },
+ "change": {
+  "T_held_at_W1": {
+   "T_h": 1.8086688798354105,
+   "V_old_h": 4.812996823622272,
+   "V_new_h": 4.0985961040248915,
+   "ratio": 1.1743037619383443
+  },
+  "T_held_at_W3": {
+   "T_h": 0.7398682037160773,
+   "V_old_h": 3.8797434894947647,
+   "V_new_h": 3.1592180051772223,
+   "ratio": 1.228070833711624
+  }
+ }
+}

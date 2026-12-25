@@ -17,6 +17,11 @@ One row per file created in the period, sorted by creation time.
 
 Periods: `aug_sep` (August 28 to September 26, 2026, A to L) and `oct_nov` (October 21 to November 19, 2026, A to I).
 
+Rule for hard links (paper Section 3.1): when a program adds a hard link to a file and then unlinks the first name,
+the audit log shows a second create on the same inode. `aug_sep` and `oct_nov_links` treat that create as a new name
+of the same file. `oct_nov` omits the rule, as in the registered evaluation of the change (Table 6), so that the
+registered outcomes can be reproduced.
+
 ## Read tables (`reads/aug_sep/<L>.parquet`)
 
 | Column | Type | Meaning |

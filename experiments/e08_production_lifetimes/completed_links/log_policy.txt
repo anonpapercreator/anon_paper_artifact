@@ -1,0 +1,13 @@
+count/hi (C/rho, V/rho h): {'prod a=30m p=6h': (np.float64(0.8933), np.float64(3.1948)), 'a=0 p=0': (np.float64(1.0), np.float64(0.0)), 'a=30m p=1h': (np.float64(0.9303), np.float64(0.945)), 'a=30m p=0': (np.float64(0.9412), np.float64(0.4771)), 'a=6h p=6h': (np.float64(0.8653), np.float64(7.9999)), 'a=1d p=6h': (np.float64(0.8484), np.float64(23.5051)), 'a=7d p=6h': (np.float64(0.8373), np.float64(144.6763))}
+count/lo (C/rho, V/rho h): {'prod a=30m p=6h': (np.float64(0.8875), np.float64(3.1741)), 'a=0 p=0': (np.float64(0.9932), np.float64(0.0)), 'a=30m p=1h': (np.float64(0.9243), np.float64(0.9388)), 'a=30m p=0': (np.float64(0.9351), np.float64(0.4739)), 'a=6h p=6h': (np.float64(0.8596), np.float64(7.948)), 'a=1d p=6h': (np.float64(0.8432), np.float64(23.3551)), 'a=7d p=6h': (np.float64(0.8364), np.float64(144.0714))}
+bytes/hi (C/rho, V/rho h): {'prod a=30m p=6h': (np.float64(0.9658), np.float64(3.4164)), 'a=0 p=0': (np.float64(1.0), np.float64(0.0)), 'a=30m p=1h': (np.float64(0.9867), np.float64(0.9913)), 'a=30m p=0': (np.float64(0.9912), np.float64(0.497)), 'a=6h p=6h': (np.float64(0.9421), np.float64(8.6491)), 'a=1d p=6h': (np.float64(0.9033), np.float64(25.2012)), 'a=7d p=6h': (np.float64(0.7773), np.float64(145.5741))}
+bytes/lo (C/rho, V/rho h): {'prod a=30m p=6h': (np.float64(0.931), np.float64(3.2959)), 'a=0 p=0': (np.float64(1.0), np.float64(0.0)), 'a=30m p=1h': (np.float64(0.9518), np.float64(0.9578)), 'a=30m p=0': (np.float64(0.9563), np.float64(0.4809)), 'a=6h p=6h': (np.float64(0.9074), np.float64(8.3374)), 'a=1d p=6h': (np.float64(0.8686), np.float64(24.2649)), 'a=7d p=6h': (np.float64(0.7432), np.float64(139.652))}
+boot C/rho count prod         2.5/50/97.5%: [0.8475 0.8929 0.9375]
+boot C/rho bytes prod         2.5/50/97.5%: [0.9306 0.9674 0.9832]
+boot V/rho h bytes prod       2.5/50/97.5%: [3.336  3.4178 3.457 ]
+boot V/rho h bytes a=0,p=0    2.5/50/97.5%: [0. 0. 0.]
+boot S_bytes(28d)             2.5/50/97.5%: [0.4415 0.7239 0.9331]
+boot S_count(28d)             2.5/50/97.5%: [0.7574 0.8338 0.8938]
+drop top-1 prefixes: C/rho prod 0.9591 S(1d) 0.8874 S(28d) 0.7147 TB 110.9
+drop top-5 prefixes: C/rho prod 0.9372 S(1d) 0.891 S(28d) 0.8746 TB 46.4
+drop top-10 prefixes: C/rho prod 0.9663 S(1d) 0.9502 S(28d) 0.9317 TB 38.7

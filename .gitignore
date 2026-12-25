@@ -2,3 +2,5 @@ reproduced/
 cache/
 
 __pycache__/
+experiments/e10_multi_fs/results_completed_links/*.parquet
+reproduced/

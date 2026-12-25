@@ -20,7 +20,7 @@ from common import H, DAY, A_THR, runs_with_counts, day_weights_iid, day_weights
 
 ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('cache'); ap.add_argument('--reps', type=int, default=400)
 a = ap.parse_args(); t_start = time.time()
-RES = os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed')
+RES = os.environ.get('E10_RES', os.path.join(HERE, '..', 'e10_multi_fs', 'results_completed'))
 LOG = 'data/policy_log/policy_log.txt'
 T0 = pd.Timestamp('2026-08-28').timestamp(); T1 = pd.Timestamp('2026-09-27').timestamp(); ND = 30
 LAB = {'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D', 'E': 'E', 'F': 'F', 'G': 'G', 'H': 'H', 'I': 'I'}
@@ -106,7 +106,7 @@ def wait_ratio(S):            # pooled mean wait over expected, from cell sums (
 
 
 point_wait = wait_ratio(CW.sum(1)).tolist()
-e12 = json.load(open(os.path.join(HERE, '..', 'e12_trace_replay', 'e12_replay_all_completed.json')))['units']['pooled']['phase']
+e12 = json.load(open(os.environ.get('E12_JSON', os.path.join(HERE, '..', 'e12_trace_replay', 'e12_replay_all_completed.json'))))['units']['pooled']['phase']
 check['wait_h_bytes'] = [float(CW[2].sum() / CW[0].sum() / H), e12['wait_h_bytes']]
 check['wait_expected_h_bytes'] = [float(CW[4].sum() / CW[0].sum() / H), e12['wait_h_expected_A3_bytes']]
 print('wait check', check['wait_h_bytes'], check['wait_expected_h_bytes'], flush=True)

@@ -1,0 +1,4 @@
+bytes run=0min: prod C 0.9658 V 3.42h | 1h C 0.9867 V 0.99h ratio 3.45 Cinc 2.16% | 15m V 0.62 ratio 5.50 Cinc 2.55%
+bytes run=15min: prod C 0.9650 V 3.54h | 1h C 0.9848 V 1.11h ratio 3.17 Cinc 2.05% | 15m V 0.74 ratio 4.75 Cinc 2.55%
+count run=0min: prod C 0.8933 V 3.19h | 1h C 0.9302 V 0.94h ratio 3.38 Cinc 4.13% | 15m V 0.59 ratio 5.38 Cinc 5.18%
+count run=15min: prod C 0.8922 V 3.30h | 1h C 0.9259 V 1.06h ratio 3.12 Cinc 3.78% | 15m V 0.71 ratio 4.65 Cinc 5.17%
