@@ -13,7 +13,7 @@ UTC.
   columns.
 - `data/reads/aug_sep/<L>.parquet`: the user read closes inside each lifecycle, file systems A and D to I.
 - `data/lifecycles/oct_nov/<L>.parquet`: files created from October 21 to November 19, 2026 (after the change to
-  4-hour runs), file systems A to I, without the rule for hard links, as in the registered evaluation (Table 6).
+  4-hour runs), file systems A to I, without the rule for hard links, as in the registered evaluation (Table 7).
   `data/lifecycles/oct_nov_links/` holds the same month with the rule.
 - `data/policy_log/`: the policy-run submissions of all file systems, July 29 to September 29 and September 30 to
   December 21, 2026, and the run polls of September 28 (`SHA256SUMS`).
@@ -35,12 +35,12 @@ This writes the lifecycle files that the analysis scripts read (`experiments/e10
 
 | Script | Paper |
 |---|---|
-| `experiments/e10_multi_fs/pooled.py`, `pooled_extra.py` | Table 5, pooled results (Section 7.3) |
+| `experiments/e10_multi_fs/pooled.py`, `pooled_extra.py` | Table 6, pooled results (Section 7.3) |
 | `experiments/e12_trace_replay/replay_multi.py` | Replay of the logged runs (Section 6.1) |
-| `experiments/e17_a3_blocks/analyse_w1.py`, `analyse_w3.py` | Tests of (A3), intervals over trees and days (Sections 3, 7.3, 7.5) |
-| `experiments/e19_protection_delay/analyse.py`, `tape_vs_replay.py` | Copy times, bytes written per day (Sections 6.2, 7.5) |
-| `experiments/e20_atime_replay/replay.py` | Age measured from the access time (Section 7.2) |
-| `experiments/e20_atime_replay/replay_tw.py`, `pool7.py` | Protection after the last write (Sections 7.3, 7.5) |
+| `experiments/e17_a3_blocks/analyse_w1.py`, `analyse_w3.py` | Tests of (A3), intervals over trees and days (Sections 3, 7.3, 8) |
+| `experiments/e19_protection_delay/analyse.py`, `tape_vs_replay.py` | Copy times, bytes written per day (Sections 6.2, 8) |
+| `experiments/e20_atime_replay/replay.py` | Age measured from the access time (Section 7.1) |
+| `experiments/e20_atime_replay/replay_tw.py`, `pool7.py` | Protection after the last write (Sections 7.3, 8) |
 
 Scripts that rebuild lifecycles from the raw audit extracts (`build*.py`, `e13`, `e15/predict.py`,
 `e15/evaluate.py`, `e20/w3_write_rules.py`) document the method but need the private extracts (`RAW_EXTRACTS`). Their
@@ -53,16 +53,16 @@ The proof of the window-hazard lemma referred to in Section 5 is `docs/lemma_win
 
 | Experiment | Content |
 |---|---|
-| e08 `completed_links/` | File system A, first month with the 31-day lookback and the rule for hard links: Table 4 (`table4.py`), survival and hazard figures; `completed/` without the rule |
-| e10 `results_completed_links/` | Twelve file systems, first month with the lookback and the rule for hard links (Table 5, `pooled_rows.py`; Figure 4, `ninefs_links/`); `results_completed/` without the rule; `results_w2_links/` the second month |
+| e08 `completed_links/` | File system A, observation period (August 28 to September 26) with the 31-day lookback and the rule for hard links: Table 5 (`table4.py`), survival and hazard figures; `completed/` without the rule |
+| e10 `results_completed_links/` | Twelve file systems, observation period with the lookback and the rule for hard links (Table 6, `pooled_rows.py`; Figure 4, `tradeoff_ad.py`, output in `ninefs_links/tradeoff_ad_*.csv`); `results_completed/` without the rule; `results_w2_links/` the earlier month (July 29 to August 27) |
 | e12 | Replay of the logged policy runs on the recorded lifecycles |
 | e13 | Reads before deletion (registered plan, `ANALYSIS_PLAN.md`) |
 | e14 | Run intervals before and after the change to 4-hour runs |
 | e15 | Registered evaluation of the change (plan, predictions, outcomes, phase analysis); `results_w4_eval*/`, the second registered month (Amendment 2), from the reduced audit records, which are not released |
-| e16 | Recomputation of the first month with the lookback |
+| e16 | Recomputation of the observation period with the lookback |
 | e17 | Unregistered tests of (A3), two-way bootstrap, delay tail |
 | e18 | Unregistered checks of the read shares |
 | e19 | Copy times and copy failures from the library-server logs (scripts that ran on the archive host in `on_dmf_host/`) |
 | e20 | Replays with age from the access time and with protection after the last write (`*_links*` with the rule for hard links) |
-| e21 | Checks of the inferred deletions on F and of failed copies in (A4) |
+| e21 | Checks of the inferred deletions on F and of failed copies in (A4); audit-record counts (`record_counts.py`); widths of the H3 intervals if the model were exact, from the registered bootstrap replicates (`h3_width.py`, Section 8); hourly projection with a longer copy delay (`copy_delay_range.py`, Section 7.3) |
 | e22 | The rule for hard links: comparison with the first-month results without it (`compare_e10.py`, `table5.py`) |

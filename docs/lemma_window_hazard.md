@@ -1,6 +1,6 @@
 # Proof omitted from the paper for space
 
-Lemma (window hazard). Section 5.3 of the paper states the result and refers here. LaTeX source, as in the paper before December 23, 2026:
+Lemma (window hazard). Section 5.4 of the paper states the result and refers here. LaTeX source, as in the paper before December 23, 2026:
 
 ```latex
 \begin{lemma}\label{lem:window}

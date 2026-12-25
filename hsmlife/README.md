@@ -70,4 +70,4 @@ replay with the values from the true curve. It takes a few seconds.
 
 `python3 -m pytest tests/test_hsmlife.py tools/production_extract` runs the tests of every stage, a comparison
 with the scripts that produced the paper's results, the end-to-end example, and, when the released data are
-present, a check that the package reproduces Table 4 of the paper for file system A.
+present, a check that the package reproduces Table 5 of the paper for file system A.

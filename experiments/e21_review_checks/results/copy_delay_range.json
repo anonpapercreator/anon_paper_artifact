@@ -1,0 +1,26 @@
+{
+ "factor_third_copy": 1.2563972027251848,
+ "factor_first_copy": 1.1596893823862855,
+ "write1": {
+  "TB_6h": 4.888486151753143,
+  "TB_1h_measured_delay": 2.0397358445160876,
+  "fold_measured_delay": 2.396627075459813,
+  "added_TB_6h": 0.24551366045422096,
+  "added_TB_1h": 0.2525459098369518,
+  "TB_1h_larger_factor": 2.1044879093579687,
+  "fold_larger_factor": 2.3228863088334437,
+  "TB_1h_double": 2.2922817543530396,
+  "fold_double": 2.1325852035727784
+ },
+ "write": {
+  "TB_6h": 6.076426594923858,
+  "TB_1h_measured_delay": 3.247648276541949,
+  "fold_measured_delay": 1.8710236077023565,
+  "added_TB_6h": 0.2440746887870695,
+  "added_TB_1h": 0.25084127318190674,
+  "TB_1h_larger_factor": 3.311963277313814,
+  "fold_larger_factor": 1.8346902082356955,
+  "TB_1h_double": 3.498489549723856,
+  "fold_double": 1.7368714436787398
+ }
+}

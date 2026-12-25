@@ -1,7 +1,7 @@
 # e20: replay with age measured from the access time (unregistered)
 
 Requested by the second internal review (December 23, 2026). The production policy measures age from the access
-time (paper Section 7.2), and a read sets a later access time. The e12/e17 replay measures age from creation.
+time (paper Section 7.1), and a read sets a later access time. The e12/e17 replay measures age from creation.
 
 `build.py` rebuilds the first-month (W1) lifecycles of the seven file systems with reads (A, D to I) exactly as e18
 (checked against the e18 tables on every file system: row count, bytes, creation times and read counts) and saves the
@@ -32,7 +32,7 @@ that end without a close are not recorded.
 
 ## Files that change after selection (build_tw.py, replay_tw.py, derived.py)
 
-The library-server logs (e19) show that 6.9% of the data selected in the first month, and 8.0% after the change, had
+The library-server logs (e19) show that 6.9% of the data selected in the observation period, and 8.0% after the change, had
 no completed copy of the selected version: every copy failed with 0x80C1000E (modification time mismatch). On A to I in the
 first month, a later version of 95.5% of those bytes reached three copies; the later version's first copy completed a
 mean of 14.1 h (median 7.5 h) after the failed version's first copy attempt. After the change (A, D to I), 96.2% reached
