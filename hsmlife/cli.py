@@ -5,7 +5,7 @@
   hsmlife survival --settings settings.toml --lifecycles lifecycles.parquet --out survival.csv
   hsmlife evaluate --settings settings.toml --lifecycles lifecycles.parquet --p 6h --p 1h [--a 30m]
   hsmlife replay --settings settings.toml --lifecycles lifecycles.parquet --policy-log LOG --fs NAME [--p 1h]
-  hsmlife example --out DIR
+  hsmlife example [--out DIR]   (default ./hsmlife_example)
 """
 import argparse, json, sys
 import numpy as np
@@ -98,7 +98,7 @@ def main(argv=None):
     p = sub.add_parser("replay"); p.add_argument("--settings", required=True); p.add_argument("--lifecycles", required=True)
     p.add_argument("--policy-log", action="append", required=True); p.add_argument("--fs", required=True)
     p.add_argument("--p", action="append", default=[], help="also replay runs every p, averaged over phases (repeatable)")
-    p = sub.add_parser("example"); p.add_argument("--out", required=True); p.add_argument("--seed", type=int, default=1)
+    p = sub.add_parser("example"); p.add_argument("--out", default="hsmlife_example"); p.add_argument("--seed", type=int, default=1)
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["reduce"]:
         rest = argv[1:]

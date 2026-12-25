@@ -37,7 +37,9 @@ script produced each Section 3 number.
 ## Audit records read (Table 1, abstract)
 
 Summed from the extraction logs (`<fs>_<day>_<dir>.log`, field "records read") in each tar: first-month
-directories 5,574.8 M (A 294.3 M), lookback directories 3,077.6 M (A 554.3 M). Total 8,652 M (A 848.6 M).
+directories 5,574.8 M (A 294.3 M), lookback directories 3,077.6 M (A 554.3 M). The first-month extraction also
+read some directories of August 21 to 27 that the lookback extraction read, so the distinct total is 8,639 M
+(A 848.6 M; `e20_atime_replay/results/derived.json`).
 
 ## Checks
 
