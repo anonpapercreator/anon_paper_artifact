@@ -34,6 +34,7 @@ the data of files older than 30 minutes (by access time) to archival media. `<L>
 `policy_log.txt` (July to September), where each file system ran it about every 73 hours, including runs that
 submitted no records. `policy_log_20260930_20261221.txt` holds migration runs only. The policy runs `dmf put -m`, which updates the DMF database records of files
 that already have archival copies (offline or dual-state files) and copies no file data (HPE, DMF 7 Administrator
-Guide, part 007-6485-020, section "dmf put"). The analyses ignore it. J has no migration policy by design.
+Guide, part 007-6485-020, section "dmf put"). The analyses ignore it. By the facility's design, the migration policy of J submitted no records in any of its 482 runs
+in `policy_log.txt`.
 
 `tools/lifecycle_release.py` loads a lifecycle table with the column names used by the analysis code.

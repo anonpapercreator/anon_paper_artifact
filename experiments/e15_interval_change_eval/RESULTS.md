@@ -32,8 +32,10 @@ By count (secondary): R 1.175 (0.991, 1.387) against 1.353, relative error -13.1
 The original predictions give the same relative errors to one decimal place (-4.5% by volume, -13.1% by count).
 
 Per file system, by volume: H1 is met on A, D, E, F, G and H and not met on I (R 1.027 against 1.356). H2 is met on
-all file systems except D (dC 6.02%, interval 0.30 to 15.36%, against 2.00%), which fails H2a and H2b. H3 is not
-met on any primary file system by volume. Full per-file-system values are in `results_eval/pooled.log` and
+A, E, F, G and H. D (dC 6.02%, interval 0.30 to 15.36%, against 2.00%) fails H2a and H2b. I (dC -0.60% against
++0.53%, predicted interval 0.05 to 1.77%, 1.13 points from the prediction) fails H2a and meets H2b. H3 is not
+met on any primary file system by volume. The secondary window W4 (November 20 to December 19) named in the plan
+has not been analysed. Full per-file-system values are in `results_eval/pooled.log` and
 `results_eval/outcomes.json`.
 
 Exploratory file systems (lookback gap stated in the plan): B, R 1.320 by volume, dC 0.58%; C, R 1.355, dC 1.99%.

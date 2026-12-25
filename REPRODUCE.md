@@ -10,9 +10,10 @@ experiment, so the two can be compared file by file.
 |---|---|---|
 | Lifecycle tables written from `data/` | `experiments/e10_multi_fs/results_completed/`, `cache/` | 34.8 million lifecycles in the first month |
 | Table 5, pooled over A to I (Section 7.3) | `reproduced/table5_pooled_A_to_I.txt` | hourly against 6-hour runs: exposure 3.38-fold lower by volume (3.43 by count), 2.96% more archive writes by volume |
-| Protection after the first or last close after writing (Sections 7.3, 7.5) | `reproduced/e20_tw_w1.json` (`summary`) | reduction by volume 3.38 (creation), 2.60 (first close), 1.95 (last close); by count 3.43, 3.37, 3.14 |
+| Protection after the first or last close after writing, first month (Section 7.3) | `reproduced/e20_tw_w1.json` (`summary`) | reduction by volume 3.38 (creation), 2.60 (first close), 1.95 (last close); by count 3.43, 3.37, 3.14 |
 | Age from the access time (Section 7.2) | `reproduced/e20_w1.json` (`summary`) | exposure 0.85% higher with relatime and 2.0% higher with strict access time; reduction 3.34 becomes 3.32 |
 | Copy times from the library-server logs (Section 7.5) | `reproduced/e19.json` | mean time from selection to the first completed copy 0.216 h before the change on A to I (`W1`) and 0.189 h after it on A and D to I (`W3`). The paper compares the two months on the same file systems, A and D to I: 0.16 h and 0.19 h (`experiments/e20_atime_replay/results/pool7.json`) |
+| Reductions to the first completed copy after the change (Section 7.5) | `reproduced/pool7.json` (`change`) | creation 1.262, first close 1.239, last close 1.202; computed from the committed sums in `experiments/e20_atime_replay/results/w3_write_rules.json` |
 | Bytes per day to the first tape copy (Section 6.2) | `reproduced/tape_w1.log`, `reproduced/tape_w3.log` | logged against predicted, A to I: 27.8 against 27.4 TB a day (first month), 30.5 against 30.9 TB a day (month after the change) |
 | Registered test of the change to 4-hour runs, Table 6 (Section 7.5) | `reproduced/table6.txt`, `reproduced/e15/outcomes.json` | pooled over A and D to I: exposure reduction 1.289 by volume (1.222 to 1.341) and 1.175 by count; added writes 0.66%; replay over model 1.047 for exposure and 1.002 for writes |
 
@@ -21,8 +22,9 @@ Table 6 the bootstrap intervals also agree to within 1e-10, because the released
 private tree hashes. For Table 5 they agree to within resampling noise, because the first-month resampling draws the
 (file system, tree) pairs in a different order.
 
-Not reproducible from the release: the reduction of the raw audit logs to lifecycles and the extraction from the
-library-server logs. These steps need the facility's raw records. Their scripts are included, and their outputs are committed (`MIGRATION_TIMING_STUDY.md`).
+Not reproducible from the release: the reduction of the raw audit logs to lifecycles, the extraction from the
+library-server logs, and the post-change replays with protection after a write close (`w3_write_rules.py`), because
+the release holds write-close times for the first month only. These steps need the facility's raw records. Their scripts are included, and their outputs are committed (`MIGRATION_TIMING_STUDY.md`).
 
 The tests: `pip install -r requirements.txt pytest`, then `python3 -m pytest -q` (242 tests pass and 4 are skipped, in
 about a minute: 228 of the simulator and 14 of the `hsmlife` tools).
