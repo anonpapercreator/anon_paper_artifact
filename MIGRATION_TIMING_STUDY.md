@@ -58,7 +58,7 @@ The proof of the window-hazard lemma referred to in Section 5 is `docs/lemma_win
 | e12 | Replay of the logged policy runs on the recorded lifecycles |
 | e13 | Reads before deletion (registered plan, `ANALYSIS_PLAN.md`) |
 | e14 | Run intervals before and after the change to 4-hour runs |
-| e15 | Registered evaluation of the change (plan, predictions, outcomes, phase analysis) |
+| e15 | Registered evaluation of the change (plan, predictions, outcomes, phase analysis); `results_w4_eval*/`, the second registered month (Amendment 2), from the reduced audit records, which are not released |
 | e16 | Recomputation of the first month with the lookback |
 | e17 | Unregistered tests of (A3), two-way bootstrap, delay tail |
 | e18 | Unregistered checks of the read shares |

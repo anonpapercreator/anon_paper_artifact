@@ -36,7 +36,7 @@ def load(d):
         if os.path.getsize(f) <= 64:
             with gzip.open(f, 'rb') as g:
                 if not g.read(1): continue
-        x = pc.read_csv(f, read_options=ro, parse_options=po, convert_options=co); nrec += x.num_rows
+        x = P.read_extract(f, ro, po, co); nrec += x.num_rows
         t = x['t'].to_numpy(zero_copy_only=False); w = (t >= P.T0) & (t < P.T1)
         if not w.any(): continue
         x = x.filter(pa.array(w))

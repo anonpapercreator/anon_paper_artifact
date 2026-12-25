@@ -196,3 +196,13 @@ Reporting.
    from W1 and committed before the W4 extraction is read. H1 to H3 are evaluated both ways for W3 and W4.
 3. Every other number in the paper is recomputed with the rule. The paper states which W3 numbers are the registered
    ones.
+
+## Note 4 (December 25, 2026, 22:30 local time; after the W4 extracts were received, before any W4 outcome was computed)
+
+Two W4 audit files of D (directories 2026-11-21 and 2026-11-26) each hold one UNLINK record of a file
+whose name ends in a carriage return. The extension field (column 6) of that record then holds a carriage
+return, which Arrow's CSV reader takes as a line end, so `load` stopped with a parse error on D. The loaders
+(`e10_multi_fs/pipeline.read_extract`, used by `pipeline.load` and `e13 classes.load`) now retry a file that
+Arrow rejects with carriage returns replaced by spaces and print a note. The analyses never read the extension
+field, a file that parses at the first try is read unchanged, and no W1, W2 or W3 file needed the retry, so no
+earlier result changes. This is a parsing repair; it changes no registered choice.

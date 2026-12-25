@@ -1,0 +1,41 @@
+{
+ "label": "I",
+ "fs": "I",
+ "records_loaded": 18460281,
+ "duplicates_dropped_by_event": {
+  "1": 13,
+  "4": 56
+ },
+ "rclose_in_window": 2483263,
+ "lifecycles": 3418118,
+ "replayed": 3418035,
+ "TB_replayed": 58.136657281198,
+ "birth_cutoff_utc": "2026-12-19 17:00:00",
+ "W3_runs": 171,
+ "W3_mean_interval_h": 4.211022875816993,
+ "p_pre_h": 6.264678362573099,
+ "window": "w4",
+ "excluded_birth_day": null,
+ "directory_trees": 196449,
+ "reps": 400,
+ "seed": 15,
+ "act": {
+  "C_bytes": 0.931999273292093,
+  "V_h_bytes": 2.3978797064889994,
+  "C_count": 0.975968648653393,
+  "V_h_count": 2.5124672087808126
+ },
+ "cf": {
+  "C_bytes": 0.9080525771127457,
+  "V_h_bytes": 3.384719273838565,
+  "C_count": 0.9670058885360222,
+  "V_h_count": 3.5299633272899213
+ },
+ "model_W3": {
+  "C_bytes": 0.9213156092157226,
+  "V_h_bytes": 2.4640955841508787,
+  "C_count": 0.968941193372771,
+  "V_h_count": 2.5447458540088155
+ },
+ "elapsed_s": 149.0
+}

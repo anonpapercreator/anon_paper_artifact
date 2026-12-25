@@ -1,0 +1,43 @@
+note: D_20261121_6d290c.tsv.gz: 1 carriage returns replaced
+note: D_20261126_6d290c.tsv.gz: 1 carriage returns replaced
+{
+ "label": "D",
+ "fs": "D",
+ "records_loaded": 37877908,
+ "duplicates_dropped_by_event": {
+  "1": 25,
+  "4": 214
+ },
+ "rclose_in_window": 1922133,
+ "lifecycles": 3263186,
+ "replayed": 3263074,
+ "TB_replayed": 53.432347238748,
+ "birth_cutoff_utc": "2026-12-19 17:00:00",
+ "W3_runs": 170,
+ "W3_mean_interval_h": 4.217537804076265,
+ "p_pre_h": 6.2662938596491236,
+ "window": "w4",
+ "excluded_birth_day": null,
+ "directory_trees": 228958,
+ "reps": 400,
+ "seed": 15,
+ "act": {
+  "C_bytes": 0.6840241021043604,
+  "V_h_bytes": 2.0025243197488356,
+  "C_count": 0.8369040971795307,
+  "V_h_count": 2.3349309980324797
+ },
+ "cf": {
+  "C_bytes": 0.6709486961639829,
+  "V_h_bytes": 2.673005510077546,
+  "C_count": 0.8308303467153296,
+  "V_h_count": 3.0978311192738537
+ },
+ "model_W3": {
+  "C_bytes": 0.6856779645679318,
+  "V_h_bytes": 2.0110428266239664,
+  "C_count": 0.836005006289405,
+  "V_h_count": 2.2552995495933663
+ },
+ "elapsed_s": 163.6
+}

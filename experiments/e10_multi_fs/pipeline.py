@@ -20,6 +20,20 @@ def _hex64(a):   # 16-digit hex strings (pyarrow array) -> uint64; null or '-' -
     b = np.array(a.fill_null('0').to_pylist(), dtype=object)
     return np.fromiter((int(k, 16) if k != '-' else 0 for k in b), dtype=np.uint64, count=len(b))
 
+def read_extract(f, ro, po, co):
+    """Parse one reduced audit file. If Arrow rejects it, retry with carriage returns replaced by spaces:
+    a file name that ends in a carriage return puts one inside the extension field (column 6), and Arrow
+    treats it as a line end. No field that the analyses read can hold a carriage return, so the retry
+    changes no value that they use; a file that parses at the first try is read unchanged."""
+    import gzip, pyarrow as pa, pyarrow.csv as pc
+    try:
+        return pc.read_csv(f, read_options=ro, parse_options=po, convert_options=co)
+    except pa.ArrowInvalid:
+        with gzip.open(f, 'rb') as g: b = g.read()
+        if b'\r' not in b: raise
+        print(f'note: {os.path.basename(f)}: {b.count(b"\r")} carriage returns replaced', flush=True)
+        return pc.read_csv(pa.py_buffer(b.replace(b'\r', b' ')), read_options=ro, parse_options=po, convert_options=co)
+
 def load(d):
     """Memory-lean loader (arrays, in-window rows only). Equivalent to the e08 loader followed by
     exact-duplicate removal: duplicates are found by a stable sort on all loaded fields and the
@@ -38,7 +52,7 @@ def load(d):
         if os.path.getsize(f) <= 64:   # empty day file (gzip header only)
             with __import__('gzip').open(f, 'rb') as g:
                 if not g.read(1): continue
-        x = pc.read_csv(f, read_options=ro, parse_options=po, convert_options=co); nrec += x.num_rows
+        x = read_extract(f, ro, po, co); nrec += x.num_rows
         t = x['t'].to_numpy(zero_copy_only=False); w = (t >= T0) & (t < T1)
         if not w.any(): continue
         x = x.filter(pa.array(w))

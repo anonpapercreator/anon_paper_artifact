@@ -106,3 +106,22 @@ and D to I, by volume: R 1.290 (1.225 to 1.347) against R_pred 1.350, H1 met; dC
 0.59%, H2 met; V / V_model 1.046 (1.005 to 1.096), H3 failed. By count: R 1.175 (0.998 to 1.384), H1 failed.
 Per file system, only one test changes: on I the predicted dC falls from 0.53% to 0.07%, so H2a is met (realised
 -0.60%). The registered outcomes (`results_eval/`) remain the primary result.
+
+## Second registered window, W4 (December 25, 2026)
+
+Amendment 2: records 2026-11-20 to 2026-12-20 UTC from the W3 extracts (directories 2026-10-20 to 11-19) and the
+W4 extraction (directories 2026-11-20 to 12-19; data repository commit 650fe63, tar checksums equal to those on
+the server). Coverage: user-node records on all 30 days on every file system (`w4_coverage.csv`; 0.0% to 17.1%
+of the W4 records come from the lookback directories). Predictions: `results_w4_pred/` (sha 2dbacd29...,
+committed 11:23 local time) and `results_w4_pred_links/` (sha 043e53b7..., 12:14 local time), both before the extraction was
+read. Note 4 (parsing repair for two D files) was made before any outcome was computed.
+
+Registered (`results_w4_eval/`), pooled over A and D to I, by volume: R 1.369 (1.333 to 1.408) against 1.377,
+H1 met; dC 0.90% (0.14 to 1.99) against 0.66%, H2 met; V / V_model 1.005 (0.980 to 1.031) and
+C / C_model 1.002 (0.999 to 1.007), H3 met. By count: R 1.349 (1.299 to 1.400) against 1.379, H1 met; dC 0.15%,
+H2 met; V / V_model 1.020 (0.986 to 1.054), H3 failed. Per file system by volume: H1 met on all seven; H2 met on
+five (E: 1.29% against 0.11%; I: 2.64% against 0.55%); H3 met on D only.
+
+With the rule for hard links (`results_w4_eval_links/`): pooled by volume R 1.369 (1.327 to 1.407) against 1.378,
+dC 0.90% against 0.62%, V / V_model 1.005 (0.979 to 1.030). Every H1 to H3 outcome, pooled and per file system,
+is the same as the registered one.
