@@ -64,5 +64,5 @@ The proof of the window-hazard lemma referred to in Section 5 is `docs/lemma_win
 | e18 | Unregistered checks of the read shares |
 | e19 | Copy times and copy failures from the library-server logs (scripts that ran on the archive host in `on_dmf_host/`) |
 | e20 | Replays with age from the access time and with protection after the last write (`*_links*` with the rule for hard links) |
-| e21 | Checks of the inferred deletions on F and of failed copies in (A4); audit-record counts (`record_counts.py`); widths of the H3 intervals if the model were exact, from the registered bootstrap replicates (`h3_width.py`, Section 8); hourly projection with a longer copy delay (`copy_delay_range.py`, Section 7.3) |
+| e21 | Checks of the inferred deletions on F and of failed copies in (A4); audit-record counts (`record_counts.py`); widths of the H3 intervals if the model were exact, from the registered bootstrap replicates (`h3_width.py`, Section 8); hourly projection with a longer copy delay (`copy_delay_range.py`, Section 7.3); comparison of the model with a timing benchmark, exploratory (`timing_vs_model.py`, Section 8) |
 | e22 | The rule for hard links: comparison with the first-month results without it (`compare_e10.py`, `table5.py`) |

@@ -1,0 +1,5 @@
+first post-change: MAE timing 0.1124, model 0.1029, model closer on 6 of 7
+  D: timing 1.3686, model 1.3161, replay 1.2160
+second post-change: MAE timing 0.0513, model 0.0431, model closer on 4 of 7
+  D: timing 1.3924, model 1.3355, replay 1.3366
+without D: mean improvement 0.00138

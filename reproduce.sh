@@ -20,6 +20,7 @@ step "bytes per day, first post-change month (Section 6.2)"; $PY $E/e19_protecti
 step "registered test of the change, Table 7 (Section 8)"; O="$O/e15" bash $E/e15_interval_change_eval/run_evaluate_release.sh | tee "$O/table7.txt"
 step "widths of the H3 intervals under an exact model (Section 8)"; $PY $E/e21_review_checks/h3_width.py $E/e15_interval_change_eval "$O/h3_width.csv" > "$O/h3_width.log"
 step "hourly projection with a longer copy delay (Section 7.3)"; $PY $E/e21_review_checks/copy_delay_range.py $E/e20_atime_replay/results "$O/copy_delay_range.json" > "$O/copy_delay_range.log"
+step "comparison with the timing benchmark (Section 8)"; $PY $E/e21_review_checks/timing_vs_model.py $E/e15_interval_change_eval "$O/timing_vs_model.csv" > "$O/timing_vs_model.log"
 if [ "${LINKS:-0}" = 1 ]; then
   step "test of the change with the rule for hard links (Section 8)"; O="$O/e15_links" SUB=oct_nov_links PRED=$E/e15_interval_change_eval/results_amended_links/predictions.json bash $E/e15_interval_change_eval/run_evaluate_release.sh | tee "$O/table7_links.txt"
 fi

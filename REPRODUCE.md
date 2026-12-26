@@ -20,6 +20,7 @@ their names; the registered test of the change (Table 7) uses the lifecycles wit
 | Registered test of the change to 4-hour runs, Table 7 (Section 8) | `reproduced/table7.txt`, `reproduced/e15/outcomes.json` | pooled over A and D to I: exposure reduction 1.289 by volume (1.222 to 1.341) and 1.175 by count; added writes 0.66%; replay over model 1.047 for exposure and 1.002 for writes |
 | Widths of the H3 intervals if the model were exact (Section 8) | `reproduced/h3_width.csv` | by volume, H3 could pass in the first post-change month only on A (pooled re-centred interval 0.961 to 1.053); in the second, on A, D, I and pooled |
 | Hourly projection with a longer copy delay (Section 7.3) | `reproduced/copy_delay_range.json` | with the time to the first copy 1.26 times longer under hourly runs: 2.1 TB (first-close rule) and 3.3 TB (last-close rule) without a completed copy |
+| Comparison with the timing benchmark, exploratory (Section 8) | `reproduced/timing_vs_model.csv`, `.log` | file system D: timing 1.37 and 1.39, model 1.32 and 1.34, replay 1.22 and 1.34 (first and second post-change months) |
 | With `LINKS=1`: the same test with the rule for hard links (Section 8) | `reproduced/table7_links.txt` | exposure reduction 1.290 by volume (1.225 to 1.347) against 1.350 predicted; added writes 0.53% against 0.59% |
 
 Point estimates agree with the committed results to within rounding error (relative differences below 1e-11). For
@@ -35,3 +36,10 @@ The tests: `pip install -r requirements.txt pytest`, then `python3 -m pytest -q`
 about a minute: 228 of the simulator and 14 of the `hsmlife` tools).
 
 The Lean proofs of Section 5 are checked separately: see `lean/README.md` (`lake exe cache get`, then `lake build`).
+
+## Which results read committed files
+
+- First post-change month in Table 7: the replay runs on the released lifecycles and run log; the predictions are read from `experiments/e15_interval_change_eval/predictions_amended.json` (and `results_amended_links/` with `LINKS=1`).
+- Second post-change month in Table 7: estimates, intervals and verdicts are in `experiments/e15_interval_change_eval/results_w4_eval/outcomes.json` (and `results_w4_eval_links/`); a new replay needs lifecycles that the facility keeps.
+- H3 widths and the timing benchmark read `outcomes.json` of both months and the two prediction files.
+- Reductions to the first completed copy after the change combine committed replay sums (`experiments/e20_atime_replay/results/`) with copy delays from the library-server aggregates.
