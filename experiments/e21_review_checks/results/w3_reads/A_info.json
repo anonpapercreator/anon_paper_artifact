@@ -1,0 +1,11 @@
+{
+ "label": "A",
+ "lifecycles": 3240977,
+ "matches_e15": true,
+ "rclose_in_window": 5045221,
+ "rclose_user_nodes": 5045221,
+ "rclose_assigned": 2795601,
+ "deaths_le_28d": 208231,
+ "TB_deleted_le_28d": 10.170138481247,
+ "elapsed_s": 67.9
+}

@@ -1,0 +1,101 @@
+{
+ "A": {
+  "lifecycles": 3240977,
+  "runs": 170,
+  "submitted": 3172715,
+  "predicted": 3115206.839890438,
+  "submitted_per_run": 18663.029411764706,
+  "predicted_per_run": 18324.746117002578,
+  "log_over_model": 1.018460462840915
+ },
+ "D": {
+  "lifecycles": 3622398,
+  "runs": 169,
+  "submitted": 2720449,
+  "predicted": 2584958.6899688537,
+  "submitted_per_run": 16097.331360946746,
+  "predicted_per_run": 15295.61355011156,
+  "log_over_model": 1.0524148840586611
+ },
+ "E": {
+  "lifecycles": 1507434,
+  "runs": 169,
+  "submitted": 1501452,
+  "predicted": 1375814.1242642305,
+  "submitted_per_run": 8884.331360946746,
+  "predicted_per_run": 8140.911977894855,
+  "log_over_model": 1.0913189314748162
+ },
+ "F": {
+  "lifecycles": 432408,
+  "runs": 168,
+  "submitted": 287314,
+  "predicted": 287964.25863446586,
+  "submitted_per_run": 1710.202380952381,
+  "predicted_per_run": 1714.0729680622967,
+  "log_over_model": 0.9977418772817522
+ },
+ "G": {
+  "lifecycles": 681851,
+  "runs": 170,
+  "submitted": 667192,
+  "predicted": 646419.6882054381,
+  "submitted_per_run": 3924.6588235294116,
+  "predicted_per_run": 3802.468754149636,
+  "log_over_model": 1.032134404588185
+ },
+ "H": {
+  "lifecycles": 550440,
+  "runs": 169,
+  "submitted": 700429,
+  "predicted": 543228.4005581519,
+  "submitted_per_run": 4144.550295857988,
+  "predicted_per_run": 3214.3692340719044,
+  "log_over_model": 1.2893821443803912
+ },
+ "I": {
+  "lifecycles": 1758948,
+  "runs": 170,
+  "submitted": 1332635,
+  "predicted": 1322349.3055639032,
+  "submitted_per_run": 7839.029411764706,
+  "predicted_per_run": 7778.525326846489,
+  "log_over_model": 1.0077783490283685
+ },
+ "B": {
+  "lifecycles": 7146501,
+  "runs": 169,
+  "submitted": 6902964,
+  "predicted": 6794929.741764861,
+  "submitted_per_run": 40845.94082840237,
+  "predicted_per_run": 40206.68486251397,
+  "log_over_model": 1.015899245811345
+ },
+ "C": {
+  "lifecycles": 9659205,
+  "runs": 169,
+  "submitted": 9077172,
+  "predicted": 9042124.27578189,
+  "submitted_per_run": 53711.07692307692,
+  "predicted_per_run": 53503.693939537814,
+  "log_over_model": 1.0038760498251478
+ },
+ "A, D to I": {
+  "submitted": 10382186,
+  "predicted": 9875941.30708548,
+  "log_over_model": 1.0512603991025458,
+  "range_log_over_model": [
+   0.9977418772817522,
+   1.2893821443803912
+  ]
+ },
+ "A to I": {
+  "submitted": 26362322,
+  "predicted": 25712995.32463223,
+  "log_over_model": 1.0252528601654485,
+  "range_log_over_model": [
+   0.9977418772817522,
+   1.2893821443803912
+  ]
+ }
+}

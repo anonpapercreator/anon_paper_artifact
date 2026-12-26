@@ -1,0 +1,20 @@
+{
+ "r_0_min": {
+  "hourly_reduction": 3.3881051818147787,
+  "hourly_added_writes_pct": 2.749196248483554,
+  "two_hourly_reduction": 2.28195873820163,
+  "two_hourly_added_writes_pct": 2.110756391550761
+ },
+ "r_18_min": {
+  "hourly_reduction": 3.080123051917938,
+  "hourly_added_writes_pct": 2.6539902661357972,
+  "two_hourly_reduction": 2.1659218260622803,
+  "two_hourly_added_writes_pct": 2.0102710325477613
+ },
+ "r_45_min": {
+  "hourly_reduction": 2.7425054620639218,
+  "hourly_added_writes_pct": 2.5446453783627865,
+  "two_hourly_reduction": 2.02659559914583,
+  "two_hourly_added_writes_pct": 1.862853572692158
+ }
+}

@@ -25,6 +25,8 @@ step "results by file system after the change (Figure 6)"; $PY $E/e21_review_che
 step "each file system left out of the pooled change results (Section 8)"; $PY $E/e21_review_checks/leave_one_out.py $E/e15_interval_change_eval "$O/leave_one_out.csv" "$O/leave_one_out.json" > /dev/null
 step "all nine file systems pooled after the change (Section 8)"; $PY $E/e21_review_checks/nine_fs.py $E/e15_interval_change_eval "$O/nine_fs.csv" "$O/nine_fs.json" > /dev/null
 step "follow-up and time origins of the copy-completion means (Section 8)"; $PY $E/e21_review_checks/completion_followup.py "$O/completion_followup.json" > /dev/null
+step "hourly and 2-hourly runs with 45-minute runs (Section 7.3)"; $PY $E/e21_review_checks/run_duration.py $E/e10_multi_fs/results_completed_links "$O/run_duration.json" > /dev/null
+step "files submitted against the model, first post-change month (Section 6.2)"; $PY $E/e21_review_checks/w3_policy_count.py $E/e15_interval_change_eval/results_eval data/policy_log/policy_log_20260930_20261221.txt "$O/w3_policy_count.json" > /dev/null
 
 
 if [ "${LINKS:-0}" = 1 ]; then
