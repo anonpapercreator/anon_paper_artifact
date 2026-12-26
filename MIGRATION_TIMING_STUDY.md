@@ -54,7 +54,7 @@ The proof of the window-hazard lemma referred to in Section 5 is `docs/lemma_win
 | Experiment | Content |
 |---|---|
 | e08 `completed_links/` | File system A, observation period (August 28 to September 26) with the 31-day lookback and the rule for hard links: Table 4 (`table4.py`), survival and hazard figures; `completed/` without the rule |
-| e10 `results_completed_links/` | Twelve file systems, observation period with the lookback and the rule for hard links (Table 5, `pooled_rows.py`; Figure 4, `tradeoff_ad.py`, output in `ninefs_links/tradeoff_ad_*.csv`); `results_completed/` without the rule; `results_w2_links/` the earlier month (July 29 to August 27) |
+| e10 `results_completed_links/` | Twelve file systems, observation period with the lookback and the rule for hard links (Table 5, `pooled_rows.py`; Figure 5, `tradeoff_ad.py`, output in `ninefs_links/tradeoff_ad_*.csv`); `results_completed/` without the rule; `results_w2_links/` the earlier month (July 29 to August 27) |
 | e12 | Replay of the logged policy runs on the recorded lifecycles |
 | e13 | Reads before deletion (registered plan, `ANALYSIS_PLAN.md`) |
 | e14 | Run intervals before and after the change to 4-hour runs |

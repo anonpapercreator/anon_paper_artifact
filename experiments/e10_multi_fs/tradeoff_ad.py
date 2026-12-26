@@ -1,4 +1,4 @@
-"""Trade-off curves for file systems A and D (paper Figure 4, review 5).
+"""Trade-off curves for file systems A and D (paper Figure 5).
 
 For p = 0, 1, 4 and 6 h, the fraction of written data copied (C/rho) and the exposure (V/rho, hours),
 both by volume, as the age threshold a varies from 0 to 7 days, with the closed forms (2) and the

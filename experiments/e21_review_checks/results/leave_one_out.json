@@ -1,0 +1,64 @@
+{
+ "first post-change": {
+  "net_added_TB": 2.636,
+  "without_D": {
+   "R_ci95": [
+    1.2236,
+    1.3558
+   ],
+   "added_pct_ci95": [
+    -0.1319,
+    0.3761
+   ],
+   "min_saved_ci95": [
+    38.2616,
+    55.4221
+   ]
+  },
+  "range_over_one_left_out": {
+   "R": [
+    1.2613,
+    1.3199
+   ],
+   "added_pct": [
+    0.097,
+    0.935
+   ],
+   "min_saved": [
+    37.91,
+    48.46
+   ]
+  }
+ },
+ "second post-change": {
+  "net_added_TB": 2.631,
+  "without_D": {
+   "R_ci95": [
+    1.3331,
+    1.4169
+   ],
+   "added_pct_ci95": [
+    0.1129,
+    1.9754
+   ],
+   "min_saved_ci95": [
+    49.8626,
+    60.2369
+   ]
+  },
+  "range_over_one_left_out": {
+   "R": [
+    1.3578,
+    1.3959
+   ],
+   "added_pct": [
+    0.517,
+    1.125
+   ],
+   "min_saved": [
+    47.19,
+    55.01
+   ]
+  }
+ }
+}

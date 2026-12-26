@@ -1,4 +1,4 @@
-"""Figure 4 of the paper: closed-form costs on A to I from the released first-month lifecycles.
+"""Figure 5 of the paper: closed-form costs on A to I from the released first-month lifecycles.
 
 (a) exposure by volume as the run interval p varies from 0 to 12 h with a = 30 min, with the bound a + p/2;
 (b) fraction copied and exposure by volume as the age threshold a varies from 0 to 7 days with p = 6 h.
