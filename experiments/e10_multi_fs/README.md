@@ -28,7 +28,7 @@ File system A was extracted a second time with the same `extract_audit.py` and w
    `pooled.py results --exclude J K L --tag nine` (the nine-file-system result), `pooled_extra.py`.
 
 J has no policy submissions in the period, K almost no deletions, and L wrote 44 files; they are
-reported but excluded from the pooled result. Every row of the paper's Table 6, A included, uses the intervals of
+reported but excluded from the pooled result. Every row of the paper's Table 5, A included, uses the intervals of
 `results_completed_links/table.log`; e08 (`waste_ci.json`) gives a wider interval for A (3.6% to 50.9%) from its own resampling.
 
 ## Second month (July 29 to August 27, 2026)

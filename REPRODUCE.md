@@ -2,30 +2,31 @@
 
 `./reproduce.sh` runs, from the released data alone, the analyses behind the main results of the paper. It needs
 Python 3.10 or later with numpy, pandas, scipy and pyarrow (`pip install numpy pandas scipy pyarrow`) and about
-8 GB of memory. On a machine with two cores it takes about 40 minutes, most of it the bootstraps of Tables 5 and 6. The
+8 GB of memory. On a machine with two cores it takes about 40 minutes, most of it the bootstraps of Tables 4 and 6. The
 outputs go to `reproduced/`. The committed outputs of the same scripts are in the `results*/` folders of each
 experiment, so the two can be compared file by file. First-month outputs with the rule for hard links have `_links` in
-their names; the registered test of the change (Table 7) uses the lifecycles without the rule (`data/lifecycles/oct_nov`).
+their names; the registered test of the change (Table 6) uses the lifecycles without the rule (`data/lifecycles/oct_nov`).
 
 | Step | Output | Values in the paper |
 |---|---|---|
 | Lifecycle tables written from `data/` | `experiments/e10_multi_fs/results_completed_links/`, `cache/` | 34.2 million lifecycles in the observation period, with the rule for hard links |
-| Table 6, pooled over A to I (Section 7.3) | `reproduced/table6_pooled_A_to_I.txt` | hourly against 6-hour runs: exposure 3.39-fold lower by volume (3.43 by count), 2.75% more archive writes by volume |
+| Table 5, pooled over A to I (Section 7.3) | `reproduced/table5_pooled_A_to_I.txt` | hourly against 6-hour runs: exposure 3.39-fold lower by volume (3.43 by count), 2.75% more archive writes by volume |
 | Figure 4, trade-off curves of A and D (Section 7.2) | `reproduced/tradeoff_ad_curves.csv`, `reproduced/tradeoff_ad_points.csv` | D at a 30-minute threshold: exposure 1.31 h with 6-hour runs, 0.98 h with 4-hour runs and 0.46 h with hourly runs, against bounds of 3.5, 2.5 and 1.0 h; identical to `experiments/e10_multi_fs/ninefs_links/` |
 | Protection after the first or last close after writing, observation period (Section 7.3) | `reproduced/e20_tw_w1.json` (`summary`) | reduction by volume 3.39 (creation), 2.60 (first close), 1.95 (last close); by count 3.43, 3.37, 3.14 |
 | Age from the access time (Section 7.1) | `reproduced/e20_w1.json` (`summary`) | exposure 0.67% higher with relatime and 2.0% higher with strict access time; reduction 3.34 becomes 3.32 |
 | Copy times from the library-server logs (Section 8) | `reproduced/e19.json` | mean time from selection to the first completed copy 0.216 h before the change on A to I (`W1`) and 0.189 h after it on A and D to I (`W3`). The paper compares the two months on the same file systems, A and D to I: 0.16 h and 0.19 h (`experiments/e20_atime_replay/results/pool7.json`) |
 | Reductions to the first completed copy after the change (Section 8) | `reproduced/pool7.json` (`change`) | creation 1.262, first close 1.239, last close 1.202; computed from the committed sums in `experiments/e20_atime_replay/results/w3_write_rules.json` |
 | Bytes per day to the first tape copy (Section 6.2) | `reproduced/tape_w1.log`, `reproduced/tape_w3.log` | logged against predicted, A to I: 27.8 against 27.3 TB a day (observation period), 30.5 against 30.9 TB a day (first post-change month) |
-| Registered test of the change to 4-hour runs, Table 7 (Section 8) | `reproduced/table7.txt`, `reproduced/e15/outcomes.json` | pooled over A and D to I: exposure reduction 1.289 by volume (1.222 to 1.341) and 1.175 by count; added writes 0.66%; replay over model 1.047 for exposure and 1.002 for writes |
+| Registered test of the change to 4-hour runs, Table 6 (Section 8) | `reproduced/table6.txt`, `reproduced/e15/outcomes.json` | pooled over A and D to I: exposure reduction 1.289 by volume (1.222 to 1.341) and 1.175 by count; added writes 0.66%; replay over model 1.047 for exposure and 1.002 for writes |
 | Widths of the H3 intervals if the model were exact (Section 8) | `reproduced/h3_width.csv` | by volume, H3 could pass in the first post-change month only on A (pooled re-centred interval 0.961 to 1.053); in the second, on A, D, I and pooled |
 | Hourly projection with a longer copy delay (Section 7.3) | `reproduced/copy_delay_range.json` | with the time to the first copy 1.26 times longer under hourly runs: 2.1 TB (first-close rule) and 3.3 TB (last-close rule) without a completed copy |
 | Comparison with the timing benchmark, exploratory (Section 8) | `reproduced/timing_vs_model.csv`, `.log` | file system D: timing 1.37 and 1.39, model 1.32 and 1.34, replay 1.22 and 1.34 (first and second post-change months) |
-| With `LINKS=1`: the same test with the rule for hard links (Section 8) | `reproduced/table7_links.txt` | exposure reduction 1.290 by volume (1.225 to 1.347) against 1.350 predicted; added writes 0.53% against 0.59% |
+| Results by file system after the change (Figure 6) | `reproduced/change_by_fs.csv` | identical to `experiments/e21_review_checks/results/change_by_fs.csv` |
+| With `LINKS=1`: the same test with the rule for hard links (Section 8) | `reproduced/table6_links.txt` | exposure reduction 1.290 by volume (1.225 to 1.347) against 1.350 predicted; added writes 0.53% against 0.59% |
 
 Point estimates agree with the committed results to within rounding error (relative differences below 1e-11). For
-Table 7 the bootstrap intervals also agree to within 1e-10, because the released tree indices keep the order of the
-private tree hashes. For Table 6 they agree to within resampling noise, because the first-month resampling draws the
+Table 6 the bootstrap intervals also agree to within 1e-10, because the released tree indices keep the order of the
+private tree hashes. For Table 5 they agree to within resampling noise, because the first-month resampling draws the
 (file system, tree) pairs in a different order.
 
 Not reproducible from the release: the reduction of the raw audit logs to lifecycles, the extraction from the
@@ -39,7 +40,7 @@ The Lean proofs of Section 5 are checked separately: see `lean/README.md` (`lake
 
 ## Which results read committed files
 
-- First post-change month in Table 7: the replay runs on the released lifecycles and run log; the predictions are read from `experiments/e15_interval_change_eval/predictions_amended.json` (and `results_amended_links/` with `LINKS=1`).
-- Second post-change month in Table 7: estimates, intervals and verdicts are in `experiments/e15_interval_change_eval/results_w4_eval/outcomes.json` (and `results_w4_eval_links/`); a new replay needs lifecycles that the facility keeps.
+- First post-change month in Table 6: the replay runs on the released lifecycles and run log; the predictions are read from `experiments/e15_interval_change_eval/predictions_amended.json` (and `results_amended_links/` with `LINKS=1`).
+- Second post-change month in Table 6: estimates, intervals and verdicts are in `experiments/e15_interval_change_eval/results_w4_eval/outcomes.json` (and `results_w4_eval_links/`); a new replay needs lifecycles that the facility keeps.
 - H3 widths and the timing benchmark read `outcomes.json` of both months and the two prediction files.
 - Reductions to the first completed copy after the change combine committed replay sums (`experiments/e20_atime_replay/results/`) with copy delays from the library-server aggregates.

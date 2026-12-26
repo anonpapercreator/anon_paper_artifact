@@ -13,7 +13,7 @@ UTC.
   columns.
 - `data/reads/aug_sep/<L>.parquet`: the user read closes inside each lifecycle, file systems A and D to I.
 - `data/lifecycles/oct_nov/<L>.parquet`: files created from October 21 to November 19, 2026 (after the change to
-  4-hour runs), file systems A to I, without the rule for hard links, as in the registered evaluation (Table 7).
+  4-hour runs), file systems A to I, without the rule for hard links, as in the registered evaluation (Table 6).
   `data/lifecycles/oct_nov_links/` holds the same month with the rule.
 - `data/policy_log/`: the policy-run submissions of all file systems, July 29 to September 29 and September 30 to
   December 21, 2026, and the run polls of September 28 (`SHA256SUMS`).
@@ -35,7 +35,7 @@ This writes the lifecycle files that the analysis scripts read (`experiments/e10
 
 | Script | Paper |
 |---|---|
-| `experiments/e10_multi_fs/pooled.py`, `pooled_extra.py` | Table 6, pooled results (Section 7.3) |
+| `experiments/e10_multi_fs/pooled.py`, `pooled_extra.py` | Table 5, pooled results (Section 7.3) |
 | `experiments/e12_trace_replay/replay_multi.py` | Replay of the logged runs (Section 6.1) |
 | `experiments/e17_a3_blocks/analyse_w1.py`, `analyse_w3.py` | Tests of (A3), intervals over trees and days (Sections 3, 7.3, 8) |
 | `experiments/e19_protection_delay/analyse.py`, `tape_vs_replay.py` | Copy times, bytes written per day (Sections 6.2, 8) |
@@ -53,8 +53,8 @@ The proof of the window-hazard lemma referred to in Section 5 is `docs/lemma_win
 
 | Experiment | Content |
 |---|---|
-| e08 `completed_links/` | File system A, observation period (August 28 to September 26) with the 31-day lookback and the rule for hard links: Table 5 (`table4.py`), survival and hazard figures; `completed/` without the rule |
-| e10 `results_completed_links/` | Twelve file systems, observation period with the lookback and the rule for hard links (Table 6, `pooled_rows.py`; Figure 4, `tradeoff_ad.py`, output in `ninefs_links/tradeoff_ad_*.csv`); `results_completed/` without the rule; `results_w2_links/` the earlier month (July 29 to August 27) |
+| e08 `completed_links/` | File system A, observation period (August 28 to September 26) with the 31-day lookback and the rule for hard links: Table 4 (`table4.py`), survival and hazard figures; `completed/` without the rule |
+| e10 `results_completed_links/` | Twelve file systems, observation period with the lookback and the rule for hard links (Table 5, `pooled_rows.py`; Figure 4, `tradeoff_ad.py`, output in `ninefs_links/tradeoff_ad_*.csv`); `results_completed/` without the rule; `results_w2_links/` the earlier month (July 29 to August 27) |
 | e12 | Replay of the logged policy runs on the recorded lifecycles |
 | e13 | Reads before deletion (registered plan, `ANALYSIS_PLAN.md`) |
 | e14 | Run intervals before and after the change to 4-hour runs |
