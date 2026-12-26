@@ -23,6 +23,9 @@ step "hourly projection with a longer copy delay (Section 7.3)"; $PY $E/e21_revi
 step "comparison with the timing benchmark (Section 8)"; $PY $E/e21_review_checks/timing_vs_model.py $E/e15_interval_change_eval "$O/timing_vs_model.csv" > "$O/timing_vs_model.log"
 step "results by file system after the change (Figure 6)"; $PY $E/e21_review_checks/change_by_fs.py $E/e15_interval_change_eval "$O/timing_vs_model.csv" "$O/change_by_fs.csv" > /dev/null
 step "each file system left out of the pooled change results (Section 8)"; $PY $E/e21_review_checks/leave_one_out.py $E/e15_interval_change_eval "$O/leave_one_out.csv" "$O/leave_one_out.json" > /dev/null
+step "all nine file systems pooled after the change (Section 8)"; $PY $E/e21_review_checks/nine_fs.py $E/e15_interval_change_eval "$O/nine_fs.csv" "$O/nine_fs.json" > /dev/null
+step "follow-up and time origins of the copy-completion means (Section 8)"; $PY $E/e21_review_checks/completion_followup.py "$O/completion_followup.json" > /dev/null
+
 
 if [ "${LINKS:-0}" = 1 ]; then
   step "test of the change with the rule for hard links (Section 8)"; O="$O/e15_links" SUB=oct_nov_links PRED=$E/e15_interval_change_eval/results_amended_links/predictions.json bash $E/e15_interval_change_eval/run_evaluate_release.sh | tee "$O/table6_links.txt"

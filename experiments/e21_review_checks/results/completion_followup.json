@@ -1,0 +1,42 @@
+{
+ "W1": {
+  "window_utc": [
+   "2026-08-28 00:00:00",
+   "2026-09-27 00:00:00"
+  ],
+  "last_log_day_end_utc": "2026-09-29 14:00:00",
+  "queue_to_first_request_h": {
+   "completed_selected_version": 0.01673307510287443,
+   "failed_selected_version": 0.013176971146594977
+  },
+  "T_mean_h": 1.8086688798354105,
+  "T_mean_with_failed_queue_h": 1.8100447181745405,
+  "difference_h": 0.00137583833913002,
+  "share_no_completed_copy_any_version": 0.0014779695628338143,
+  "followup_of_those_h": {
+   "min": 62.0,
+   "byte_weighted_mean": 514.4029628916061,
+   "max": 751.0
+  }
+ },
+ "W3": {
+  "window_utc": [
+   "2026-10-21 00:00:00",
+   "2026-11-20 00:00:00"
+  ],
+  "last_log_day_end_utc": "2026-11-22 14:00:00",
+  "queue_to_first_request_h": {
+   "completed_selected_version": 0.025909614397498535,
+   "failed_selected_version": 0.011254594215359964
+  },
+  "T_mean_h": 0.7398682037160773,
+  "T_mean_with_failed_queue_h": 0.7407515737400715,
+  "difference_h": 0.00088337002399419,
+  "share_no_completed_copy_any_version": 0.0012512459531526146,
+  "followup_of_those_h": {
+   "min": 62.0,
+   "byte_weighted_mean": 603.5961926580472,
+   "max": 776.0
+  }
+ }
+}
