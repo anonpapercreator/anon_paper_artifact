@@ -1,4 +1,4 @@
-# Artifact of the paper "File Lifetimes and Migration Timing on Production HSM File Systems"
+# Artifact of the paper "Using File Lifetimes to Set Migration Intervals in Production HPC Storage"
 
 For the paper, start with these files rather than the simulator documentation below:
 
