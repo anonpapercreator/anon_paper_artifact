@@ -209,11 +209,11 @@ earlier result changes. This is a parsing repair; it changes no registered choic
 
 ## Note 5 (December 27, 2026, local time; clarifications only)
 
-1. Section 1. On December 27, 2026, the staff member who made the change confirmed his account to the authors.
-   Before the change he had seen the observation-period measurements (new data on A waited about 3.4 h for
+1. Section 1. On December 27, 2026, the staff member who made the change confirmed their account to the authors.
+   Before the change they had seen the observation-period measurements (new data on A waited about 3.4 h for
    selection at 6-hour runs, most new data survived until a run selected it, and 4-hour runs would add less than
-   1% to archive writes) and the model's values for A at 4-hour and 2-hour runs. He judged from these results that
-   more frequent runs were worthwhile and would add little tape traffic. He chose 4 hours over shorter intervals
+   1% to archive writes) and the model's values for A at 4-hour and 2-hour runs. They judged from these results that
+   more frequent runs were worthwhile and would add little tape traffic. They chose 4 hours over shorter intervals
    because the facility uses whole-hour intervals that divide 24 hours and because the policy engine runs migration
    policies one at a time. Section 8 of the paper reports this account.
 2. Note 1 refers to Section 7.5 of the paper. In the submitted paper, the phase analysis is in Section 8.
