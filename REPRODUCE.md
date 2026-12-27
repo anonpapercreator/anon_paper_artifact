@@ -3,7 +3,9 @@
 `./reproduce.sh` runs, from the released data alone, the analyses behind the main results of the paper. It needs
 Python 3.10 or later with numpy, pandas, scipy and pyarrow (`pip install numpy pandas scipy pyarrow`) and about
 8 GB of memory. On a machine with two cores it takes about 40 minutes, most of it the bootstraps of Tables 4 and 6. The
-outputs go to `reproduced/`. The committed outputs of the same scripts are in the `results*/` folders of each
+outputs go to `reproduced/`. The script also writes the materialised lifecycle tables into `cache/` and
+`experiments/e10_multi_fs/results_completed_links/` inside the repository, so run it in a copy if the tree must stay
+unchanged. The committed outputs of the same scripts are in the `results*/` folders of each
 experiment, so the two can be compared file by file. First-month outputs with the rule for hard links have `_links` in
 their names; the registered test of the change (Table 6) uses the lifecycles without the rule (`data/lifecycles/oct_nov`).
 
@@ -39,8 +41,8 @@ Not reproducible from the release: the reduction of the raw audit logs to lifecy
 library-server logs, and the post-change replays with protection after a write close (`w3_write_rules.py`), because
 the release holds write-close times for the observation period only. These steps need the facility's raw records. Their scripts are included, and their outputs are committed (`MIGRATION_TIMING_STUDY.md`).
 
-The tests: `pip install -r requirements.txt pytest`, then `python3 -m pytest -q` (242 tests pass and 4 are skipped, in
-about a minute: 228 of the simulator and 14 of the `hsmlife` tools).
+The tests: `pip install -r requirements.txt pytest`, then `python3 -m pytest -q` (243 tests pass and 4 are skipped, in
+about a minute: 228 of the simulator and 15 of the `hsmlife` tools).
 
 The Lean proofs of Section 5 are checked separately: see `lean/README.md` (`lake exe cache get`, then `lake build`).
 

@@ -19,7 +19,16 @@ def _settings(a):
 
 
 def _read_lifecycles(path):
+    """Read a lifecycle table written by `hsmlife lifecycles`, or a released table (data/README.md)."""
     L = pd.read_parquet(path)
+    if "life_hi_us" in L.columns:  # released schema: integer microseconds and status codes 0, 1, 2
+        tc = L.t_create_us.to_numpy() / 1e6
+        R = pd.DataFrame({"tc": tc, "T_hi": L.life_hi_us.to_numpy() / 1e6})
+        R["T_lo"] = L.life_lo_us.to_numpy() / 1e6 if "life_lo_us" in L.columns else R.T_hi
+        R["status"] = pd.Categorical.from_codes(L.status.to_numpy().astype(int), categories=["death", "reuse", "censored"])
+        R["bytes"] = L.bytes.to_numpy().astype(float)
+        R["prefix"] = L.tree.to_numpy()
+        return R
     L["status"] = pd.Categorical(L.status.astype(str), categories=["death", "reuse", "censored"])
     return L
 

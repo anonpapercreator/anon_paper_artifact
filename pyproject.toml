@@ -24,9 +24,12 @@ dependencies = [
 dmf7-des = "main:cli"
 hsmlife = "hsmlife.cli:main"
 
+[tool.setuptools]
+py-modules = ["main"]
+
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["hsmlife*", "core*", "components*", "workload*", "stats*", "validation*"]
+include = ["hsmlife*", "core*", "components*", "workload*", "stats*", "validation*", "models*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "tools/production_extract"]

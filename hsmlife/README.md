@@ -52,6 +52,8 @@ replay with the values from the true curve. It takes a few seconds.
 5. **Evaluate policies in closed form:** `hsmlife evaluate --settings settings.toml --lifecycles FS.parquet --p 6h --p 1h`
    prints, for each run interval, the fraction copied and the exposure by volume and by count, and the bound
    `a + p/2` (Section 5 of the paper).
+   `survival`, `evaluate` and `replay` also read the released tables in `data/lifecycles/` directly, for example
+   `hsmlife evaluate --settings settings.toml --lifecycles data/lifecycles/aug_sep/A.parquet --p 6h --p 1h`.
 6. **Check against your logged runs:** `hsmlife replay --settings settings.toml --lifecycles FS.parquet
    --policy-log policy.log --fs FSNAME --p 1h` replays the logged runs, and runs every 1 h averaged over phases,
    on the recorded lifecycles, and prints the model's values for the same intervals.

@@ -206,3 +206,18 @@ return, which Arrow's CSV reader takes as a line end, so `load` stopped with a p
 Arrow rejects with carriage returns replaced by spaces and print a note. The analyses never read the extension
 field, a file that parses at the first try is read unchanged, and no W1, W2 or W3 file needed the retry, so no
 earlier result changes. This is a parsing repair; it changes no registered choice.
+
+## Note 5 (December 27, 2026, local time; clarifications only)
+
+1. Section 1. On December 27, 2026, the staff member who made the change confirmed his account to the authors.
+   Before the change he had seen the observation-period measurements (new data on A waited about 3.4 h for
+   selection at 6-hour runs, most new data survived until a run selected it, and 4-hour runs would add less than
+   1% to archive writes) and the model's values for A at 4-hour and 2-hour runs. He judged from these results that
+   more frequent runs were worthwhile and would add little tape traffic. He chose 4 hours over shorter intervals
+   because the facility uses whole-hour intervals that divide 24 hours and because the policy engine runs migration
+   policies one at a time. Section 8 of the paper reports this account.
+2. Note 1 refers to Section 7.5 of the paper. In the submitted paper, the phase analysis is in Section 8.
+3. Amendment 2. Its header refers to the new W4 extraction. As its item 2 states, the W3 extracts that it reuses
+   already held records timed in W4. No W4 outcome was computed before Amendment 3 and Note 4.
+
+This note changes no hypothesis, criterion, prediction or outcome.

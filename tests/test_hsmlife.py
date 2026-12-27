@@ -233,3 +233,25 @@ def test_released_A_reproduces_table4():
     C6, V6 = model.costs(Sb, ages, 1800, 21600); C1, V1 = model.costs(Sb, ages, 1800, 3600)
     assert round(C6, 3) == 0.966 and round(V6 / 3600, 2) == 3.42 and round(V1 / 3600, 2) == 0.99
     assert round(V6 / V1, 2) == 3.45 and round(100 * (C1 / C6 - 1), 1) == 2.2
+
+
+# ---------------------------------------------------------------- released tables
+def test_cli_reads_released_schema(tmp_path):
+    """`hsmlife survival` and `evaluate` accept a released lifecycle table (data/README.md) as well as their own."""
+    from hsmlife import cli
+    rel = pd.DataFrame({"t_create_us": np.array([0, 10, 20], dtype=np.int64) * 1_000_000,
+                        "life_hi_us": np.array([60, 7200, 3600], dtype=np.int64) * 1_000_000,
+                        "status": np.array([0, 2, 1], dtype=np.int8),
+                        "bytes": np.array([100, 200, 300], dtype=np.int64),
+                        "tree": np.array([0, 1, 1], dtype=np.int32),
+                        "first_write_us": pd.array([1_000_000, None, 5_000_000], dtype="Int64"),
+                        "last_write_us": pd.array([2_000_000, None, 5_000_000], dtype="Int64"),
+                        "n_read": pd.array([0, None, 1], dtype="Int32")})
+    f = tmp_path / "L.parquet"; rel.to_parquet(f)
+    L = cli._read_lifecycles(str(f))
+    assert list(L.status.astype(str)) == ["death", "censored", "reuse"]
+    assert np.allclose(L.T_hi, [60, 7200, 3600]) and np.allclose(L.T_lo, L.T_hi) and np.allclose(L.tc, [0, 10, 20])
+    ref = _module("tools/lifecycle_release.py", "lifecycle_release").load(str(f))
+    for c in ("tc", "T_hi", "T_lo", "bytes"):
+        assert np.allclose(L[c].to_numpy(dtype=float), ref[c].to_numpy(dtype=float))
+    assert list(L.status.astype(str)) == list(ref.status.astype(str))
