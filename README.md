@@ -26,7 +26,7 @@ first. Section 8 considers the time to the first completed copy separately. We c
 | Section 4, use of the file systems | `experiments/e08_production_lifetimes/`, `e10_multi_fs/`, `e13_lifecycle_classes/` (reads before deletion), `e18_reads_checks/`, `e21_review_checks/` |
 | Section 5, model | `models/interval_model.py`, `lean/`, `docs/lemma_window_hazard.md` |
 | Section 6, validation | `e12_trace_replay/` (6.1), `e09_policy_log/` and `e19_protection_delay/` (6.2), `e11_model_sim_sweep/` and the simulator (6.3) |
-| Section 7, the production policy and its alternatives | `e08_production_lifetimes/` (Table 4), `e10_multi_fs/` (Table 5, Figure 5), `e20_atime_replay/`, `e09_policy_log/`, `e14_interval_change/`, `e21_review_checks/` |
+| Section 7, the production policy and its alternatives | `e08_production_lifetimes/` (Table 4), `e10_multi_fs/` (Table 5, Figure 5), `e17_a3_blocks/` (intervals of the pooled row of Table 5), `e20_atime_replay/`, `e09_policy_log/`, `e14_interval_change/`, `e21_review_checks/` |
 | Section 8, the change to 4-hour runs | `e15_interval_change_eval/` (Table 6, plan, predictions, outcomes), `e14_interval_change/`, `e17_a3_blocks/`, `e19_protection_delay/`, `e20_atime_replay/`, `e21_review_checks/`, `e22_hard_links/` |
 | Appendix A | `reproduce.sh`, `REPRODUCE.md` |
 

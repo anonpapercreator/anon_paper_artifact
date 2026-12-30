@@ -267,3 +267,25 @@ describe incomplete follow-up. We did not recompute bootstrap intervals or repea
 hypothesis tests with the shorter cutoff.
 
 Run `python3 experiments/e21_review_checks/table6_cutoff_check.py` from the repository root.
+
+## Note 7 (December 30, 2026, after both analyses) — Times of policy runs read to the second
+
+`runs_from_logs` in `predict.py`, which `evaluate.py` uses for the logged schedule, reads each policy-log time to
+the second and drops the milliseconds that the log records. A run can therefore appear up to one second early, and
+a file that becomes due within that second then waits one more interval. A reviewer found this after both months
+had been reported. This note records it retrospectively. The registered code, predictions, criteria and results
+remain unchanged.
+
+We replayed both months by volume with the registered code and with a copy that keeps the milliseconds
+(`--reps 2`, point estimates only; seven primary file systems, original treatment of hard links).
+
+| Month | Run times | Pooled exposure ratio | Pooled net change in selected volume | Change on G |
+|---|---|---:|---:|---:|
+| W3 | Registered (seconds) | 1.2889 | 0.656% | -0.051% |
+| W3 | With milliseconds | 1.2888 | 0.656% | -0.051% |
+| W4 | Registered (seconds) | 1.3692 | 0.900% | 0.411% |
+| W4 | With milliseconds | 1.3692 | 0.887% | 0.254% |
+
+The other file systems change by less than 0.002 percentage points. No hypothesis outcome changes: G still meets
+H2 in W4 (its change differs from the prediction of 0.06% by less than 1 percentage point), and the pooled change
+stays within the predicted interval.

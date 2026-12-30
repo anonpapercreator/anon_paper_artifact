@@ -12,7 +12,7 @@ their names; the registered test of the change (Table 6) uses the lifecycles wit
 | Step | Output | Values in the paper |
 |---|---|---|
 | Lifecycle tables written from `data/` | `experiments/e10_multi_fs/results_completed_links/`, `cache/` | 34.2 million lifecycles in the observation period, with the rule for hard links |
-| Table 5, pooled over A to I (Section 7.3) | `reproduced/table5_pooled_A_to_I.txt` | hourly against 6-hour runs: exposure 3.39-fold lower by volume (3.43 by count), 2.75% more archive writes by volume |
+| Table 5, pooled over A to I (Section 7.3) | `reproduced/table5_pooled_A_to_I.txt` | hourly against 6-hour runs: exposure 3.39-fold lower by volume (3.43 by count), 2.75% more archive writes by volume. The 95% intervals of this row and of the pooled results in Section 7.3 resample directory trees and days of creation; they are in `experiments/e17_a3_blocks/results_links/w1.json` (`ci95.tree_day`). The other rows of Table 5 resample trees only |
 | Figure 5, trade-off curves of A and D (Section 7.2) | `reproduced/tradeoff_ad_curves.csv`, `reproduced/tradeoff_ad_points.csv` | D at a 30-minute threshold: exposure 1.31 h with 6-hour runs, 0.98 h with 4-hour runs and 0.46 h with hourly runs, against bounds of 3.5, 2.5 and 1.0 h; identical to `experiments/e10_multi_fs/ninefs_links/` |
 | Protection after the first or last close after writing, observation period (Section 7.3) | `reproduced/e20_tw_w1.json` (`summary`) | reduction by volume 3.39 (creation), 2.60 (first close), 1.95 (last close); by count 3.43, 3.37, 3.14 |
 | Age from the access time (Section 7.1) | `reproduced/e20_w1.json` (`summary`) | exposure 0.67% higher with relatime and 2.0% higher with strict access time; reduction 3.34 becomes 3.32 |
