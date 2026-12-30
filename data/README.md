@@ -15,11 +15,12 @@ One row per file created in the period, sorted by creation time.
 | `first_write_us`, `last_write_us` | int64, nullable | first and last close after writing, microseconds after creation (`aug_sep`, A to I) |
 | `n_read` | int32, nullable | user read closes between creation and the end of the lifecycle (`aug_sep`, A and D to I) |
 
-Periods: `aug_sep` (August 28 to September 26, 2026, A to L) and `oct_nov` (October 21 to November 19, 2026, A to I).
+Periods: `aug_sep` (August 28 to September 26, 2026, A to L), `oct_nov` (October 21 to November 19, 2026, A to I) and
+`nov_dec` (November 20 to December 19, 2026, A to I; audit records to December 20 UTC, as in the registered evaluation).
 
 Rule for hard links (paper Section 3.1): when a program adds a hard link to a file and then unlinks the first name,
-the audit log shows a second create on the same inode. `aug_sep` and `oct_nov_links` treat that create as a new name
-of the same file. `oct_nov` omits the rule, as in the registered evaluation of the change (Table 6), so that the
+the audit log shows a second create on the same inode. `aug_sep`, `oct_nov_links` and `nov_dec_links` treat that create as a new name
+of the same file. `oct_nov` and `nov_dec` omit the rule, as in the registered evaluation of the change (Table 6), so that the
 registered outcomes can be reproduced.
 
 ## Read tables (`reads/aug_sep/<L>.parquet`)

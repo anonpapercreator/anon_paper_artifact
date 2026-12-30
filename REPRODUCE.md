@@ -2,12 +2,12 @@
 
 `./reproduce.sh` runs, from the released data alone, the analyses behind the main results of the paper. It needs
 Python 3.10 or later with numpy, pandas, scipy and pyarrow (`pip install numpy pandas scipy pyarrow`) and about
-8 GB of memory. On a machine with two cores it takes about 40 minutes, most of it the bootstraps of Tables 4 and 6. The
+8 GB of memory. On a machine with two cores it takes about an hour, most of it the bootstraps of Tables 4 and 6. The
 outputs go to `reproduced/`. The script also writes the materialised lifecycle tables into `cache/` and
 `experiments/e10_multi_fs/results_completed_links/` inside the repository, so run it in a copy if the tree must stay
 unchanged. The committed outputs of the same scripts are in the `results*/` folders of each
 experiment, so the two can be compared file by file. First-month outputs with the rule for hard links have `_links` in
-their names; the registered test of the change (Table 6) uses the lifecycles without the rule (`data/lifecycles/oct_nov`).
+their names; the registered test of the change (Table 6) uses the lifecycles without the rule (`data/lifecycles/oct_nov` and `data/lifecycles/nov_dec`).
 
 | Step | Output | Values in the paper |
 |---|---|---|
@@ -20,6 +20,7 @@ their names; the registered test of the change (Table 6) uses the lifecycles wit
 | Reductions to the first completed copy after the change (Section 8) | `reproduced/pool7.json` (`change`) | creation 1.262, first close 1.239, last close 1.202; computed from the committed sums in `experiments/e20_atime_replay/results/w3_write_rules.json` |
 | Bytes per day to the first tape copy (Section 6.2) | `reproduced/tape_w1.log`, `reproduced/tape_w3.log` | logged against predicted, A to I: 27.8 against 27.3 TB a day (observation period), 30.5 against 30.9 TB a day (first post-change month) |
 | Registered test of the change to 4-hour runs, Table 6 (Section 8) | `reproduced/table6.txt`, `reproduced/e15/outcomes.json` | pooled over A and D to I: exposure reduction 1.289 by volume (1.222 to 1.341) and 1.175 by count; added writes 0.66%; replay over model 1.047 for exposure and 1.002 for writes |
+| Registered test of the change, second post-change month, Table 6 (Section 8) | `reproduced/table6_w4.txt`, `reproduced/e15_w4/outcomes.json` | pooled over A and D to I: exposure reduction 1.369 by volume (1.333 to 1.408) and 1.349 by count; added writes 0.90%; replay over model 1.005 for exposure and 1.002 for writes |
 | Widths of the H3 intervals if the model were exact (Section 8) | `reproduced/h3_width.csv` | by volume, H3 could pass in the first post-change month only on A (pooled re-centred interval 0.961 to 1.053); in the second, on A, D, I and pooled |
 | Hourly projection with a longer copy delay (earlier versions of Section 7.3; no longer in the paper) | `reproduced/copy_delay_range.json` | with the time to the first copy 1.26 times longer under hourly runs: 2.1 TB (first-close rule) and 3.3 TB (last-close rule) without a completed copy |
 | Comparison with the timing benchmark, exploratory (Section 8) | `reproduced/timing_vs_model.csv`, `.log` | file system D: timing 1.37 and 1.39, model 1.32 and 1.34, replay 1.22 and 1.34 (first and second post-change months) |
@@ -49,6 +50,6 @@ The Lean proofs of Section 5 are checked separately: see `lean/README.md` (`lake
 ## Which results read committed files
 
 - First post-change month in Table 6: the replay runs on the released lifecycles and run log; the predictions are read from `experiments/e15_interval_change_eval/predictions_amended.json` (and `results_amended_links/` with `LINKS=1`).
-- Second post-change month in Table 6: estimates, intervals and verdicts are in `experiments/e15_interval_change_eval/results_w4_eval/outcomes.json` (and `results_w4_eval_links/`); a new replay needs lifecycles that the facility keeps.
+- Second post-change month in Table 6: the replay runs on the released lifecycles (`data/lifecycles/nov_dec`, and `nov_dec_links` with `LINKS=1`) and run log; the predictions are read from `experiments/e15_interval_change_eval/results_w4_pred/predictions.json` (and `results_w4_pred_links/`). Compare with the committed `results_w4_eval/outcomes.json` (and `results_w4_eval_links/`).
 - H3 widths and the timing benchmark read `outcomes.json` of both months and the two prediction files.
 - Reductions to the first completed copy after the change combine committed replay sums (`experiments/e20_atime_replay/results/`) with copy delays from the library-server aggregates.

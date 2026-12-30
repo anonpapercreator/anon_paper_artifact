@@ -14,7 +14,9 @@ UTC.
 - `data/reads/aug_sep/<L>.parquet`: the user read closes inside each lifecycle, file systems A and D to I.
 - `data/lifecycles/oct_nov/<L>.parquet`: files created from October 21 to November 19, 2026 (after the change to
   4-hour runs), file systems A to I, without the rule for hard links, as in the registered evaluation (Table 6).
-  `data/lifecycles/oct_nov_links/` holds the same month with the rule.
+    `data/lifecycles/oct_nov_links/` holds the same month with the rule.
+- `data/lifecycles/nov_dec/<L>.parquet` and `data/lifecycles/nov_dec_links/`: the second post-change month, files
+  created from November 20 to December 19, 2026, file systems A to I, without and with the rule for hard links.
 - `data/policy_log/`: the policy-run submissions of all file systems, July 29 to September 29 and September 30 to
   December 21, 2026, and the run polls of September 28 (`SHA256SUMS`).
 

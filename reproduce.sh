@@ -18,6 +18,7 @@ step "first-copy ratios after the change, from committed sums (Section 8)"; $PY 
 step "bytes per day, observation period (Section 6.2)";   $PY $E/e19_protection_delay/tape_vs_replay.py $E/e19_protection_delay/results/tape_w1.tsv.gz "$O/tape_vs_replay_w1.csv" | tee "$O/tape_w1.log"
 step "bytes per day, first post-change month (Section 6.2)"; $PY $E/e19_protection_delay/tape_vs_replay_w3.py $E/e19_protection_delay/results/tape_w3.tsv.gz "$O/tape_vs_replay_w3.csv" | tee "$O/tape_w3.log"
 step "registered test of the change, Table 6 (Section 8)"; O="$O/e15" bash $E/e15_interval_change_eval/run_evaluate_release.sh | tee "$O/table6.txt"
+step "registered test of the change, second post-change month, Table 6 (Section 8)"; O="$O/e15_w4" WIN=w4 SUB=nov_dec PRED=$E/e15_interval_change_eval/results_w4_pred/predictions.json PRED_ORIG=$E/e15_interval_change_eval/results_w4_pred/predictions.json bash $E/e15_interval_change_eval/run_evaluate_release.sh | tee "$O/table6_w4.txt"
 step "widths of the H3 intervals under an exact model (Section 8)"; $PY $E/e21_review_checks/h3_width.py $E/e15_interval_change_eval "$O/h3_width.csv" > "$O/h3_width.log"
 step "hourly projection with a longer copy delay (Section 7.3)"; $PY $E/e21_review_checks/copy_delay_range.py $E/e20_atime_replay/results "$O/copy_delay_range.json" > "$O/copy_delay_range.log"
 step "comparison with the timing benchmark (Section 8)"; $PY $E/e21_review_checks/timing_vs_model.py $E/e15_interval_change_eval "$O/timing_vs_model.csv" > "$O/timing_vs_model.log"
@@ -31,5 +32,6 @@ step "files submitted against the model, first post-change month (Section 6.2)";
 
 if [ "${LINKS:-0}" = 1 ]; then
   step "test of the change with the rule for hard links (Section 8)"; O="$O/e15_links" SUB=oct_nov_links PRED=$E/e15_interval_change_eval/results_amended_links/predictions.json bash $E/e15_interval_change_eval/run_evaluate_release.sh | tee "$O/table6_links.txt"
+  step "second post-change month with the rule for hard links (Section 8)"; O="$O/e15_w4_links" WIN=w4 SUB=nov_dec_links PRED=$E/e15_interval_change_eval/results_w4_pred_links/predictions.json PRED_ORIG=$E/e15_interval_change_eval/results_w4_pred_links/predictions.json bash $E/e15_interval_change_eval/run_evaluate_release.sh | tee "$O/table6_w4_links.txt"
 fi
 step "done"
