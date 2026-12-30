@@ -54,8 +54,10 @@ Pooled over A to I, by volume (`results/e20_tw_w1.json`, `results/derived.json`)
 | write1 | 2.60 | 4.66 / 1.79 | 4.90 / 2.05 | 2.39 | 1.32 | 3.37 |
 | write | 1.95 | 5.85 / 3.00 | 6.09 / 3.25 | 1.87 | 1.24 | 3.14 |
 
-The first completed copy adds the measured 0.216 h (copied versions, first month) times the fraction copied, assumed
-the same after hourly runs. Added archive writes stay 2.9% to 3.0% by volume.
+The first completed copy adds the measured 0.216 h (mean over the selected versions with three completed copies, first
+month) times the fraction copied, assumed the same after hourly runs and also given to selections whose copies all
+failed, so these columns are projections. Under the first-close and last-close rules, a file becomes due when it has
+reached the age threshold and the chosen close has occurred; the next run after that selects it. Added archive writes stay 2.9% to 3.0% by volume.
 
 `derived.py` also gives the audit-record counts (16.3 billion distinct records in all extractions; 8.64 billion for the
 first month with its lookback; 3.08 billion for the second month; reducer 61,000 records per second per process) and the

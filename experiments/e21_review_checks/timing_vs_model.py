@@ -1,7 +1,7 @@
 """Exploratory: does the survival curve improve on a prediction from the run times alone?
 
-For each primary file system and post-change month, the timing benchmark assumes that
-every file survives to selection:
+For each primary file system and post-change month, the run-log benchmark uses the run log alone
+(no lifetimes and no creation times), as if every file survived to selection:
     B = (a + p_pre/2) / (a + E[P^2]/(2 E[P]))
 with a = 0.5 h, p_pre the file system's mean interval before the change, and the
 second term computed from the logged intervals of the month (the registered

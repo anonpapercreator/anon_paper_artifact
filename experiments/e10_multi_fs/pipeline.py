@@ -31,7 +31,8 @@ def read_extract(f, ro, po, co):
     except pa.ArrowInvalid:
         with gzip.open(f, 'rb') as g: b = g.read()
         if b'\r' not in b: raise
-        print(f'note: {os.path.basename(f)}: {b.count(b"\r")} carriage returns replaced', flush=True)
+        n_cr = b.count(b'\r')
+        print(f'note: {os.path.basename(f)}: {n_cr} carriage returns replaced', flush=True)
         return pc.read_csv(pa.py_buffer(b.replace(b'\r', b' ')), read_options=ro, parse_options=po, convert_options=co)
 
 def load(d):

@@ -2,7 +2,7 @@
 
 For each post-change month and each primary file system (and pooled), writes the
 registered prediction, the realized reduction by volume with its 95% interval, and the
-timing benchmark of timing_vs_model.py (pooled: blank).
+run-log benchmark of timing_vs_model.py (pooled: blank).
 
 Usage: change_by_fs.py <e15 dir> <timing_vs_model.csv> <out.csv>
 """

@@ -17,7 +17,7 @@
 | `e18_reads_checks` | Section 4.2 | Checks of the read shares |
 | `e19_protection_delay` | Sections 6.2, 8 | Copy times, failed copies and bytes written to tape, from the library-server logs |
 | `e20_atime_replay` | Sections 7.1, 7.3, 8 | Age from the access time; protection after a write close |
-| `e21_review_checks` | Sections 4.2, 6.2, 7.3, 8 | Further checks, including the H3 widths and the timing benchmark |
+| `e21_review_checks` | Sections 4.2, 6.2, 7.3, 8 | Further checks, including the H3 widths and the run-log benchmark |
 | `e22_hard_links` | Sections 3.1, 8 | The rule for hard links |
 
 `../MIGRATION_TIMING_STUDY.md` describes e08 to e22 in more detail, and `../REPRODUCE.md` lists the ones that
