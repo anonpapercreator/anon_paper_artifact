@@ -36,7 +36,7 @@ def _read_lifecycles(path):
 def cmd_lifecycles(a):
     S = _settings(a)
     A, ndup, nfiles, nrec = records.load(a.records, S.t0, S.t1)
-    L = lifecycles.build(A, S.t1)
+    L = lifecycles.build(A, S.t1, hard_links=S.hard_links or a.hard_links)
     L.to_parquet(a.out, index=False)
     print(json.dumps({"files_read": nfiles, "records_read": nrec, "duplicates_dropped": ndup, "lifecycles": len(L),
                       "status": L.status.value_counts().to_dict(), "TB_written": float(L.bytes.sum() / 1e12)}))
@@ -63,6 +63,9 @@ def cmd_evaluate(a):
     rows = []
     for p in a.p:
         ps = config.duration(p)
+        if ps < 10 * S.grid_step:
+            print(f"warning: run interval {p} is less than ten steps of the survival grid ({S.grid_step:g} s); "
+                  "set grid_step smaller in the settings for an accurate result", file=sys.stderr)
         Cb, Vb = model.costs(Sb, ages, age, ps) if Sb is not None else (np.nan, np.nan)
         Cc, Vc = model.costs(Sc, ages, age, ps)
         rows.append({"a_h": age / 3600, "p_h": ps / 3600, "copied_bytes": Cb, "exposure_bytes_h": Vb / 3600,
@@ -101,6 +104,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("reduce", help="reduce Storage Scale audit logs (options: hsmlife reduce --help)", add_help=False)
     p = sub.add_parser("lifecycles"); p.add_argument("--settings", required=True); p.add_argument("--records", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--hard-links", action="store_true", help="merge a hard link into the file it names (paper, Section 3.1)")
     p = sub.add_parser("survival"); p.add_argument("--settings", required=True); p.add_argument("--lifecycles", required=True); p.add_argument("--out", required=True)
     p = sub.add_parser("evaluate"); p.add_argument("--settings", required=True); p.add_argument("--lifecycles", required=True)
     p.add_argument("--p", action="append", required=True, help="run interval, e.g. 6h (repeatable)"); p.add_argument("--a"); p.add_argument("--out")

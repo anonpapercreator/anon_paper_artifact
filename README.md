@@ -31,6 +31,23 @@ policy runs against predictions that were committed before the analysis.
 
 `MIGRATION_TIMING_STUDY.md` lists the scripts in each folder and the results that they produce.
 
+## The package and the study scripts
+
+The package `hsmlife` and the study scripts in `experiments/` compute the same lifecycles, survival curves, closed
+forms and replays. They differ in two ways:
+
+- **Rule for hard links** (Section 3.1). The study scripts apply it when the environment variable `HSM_LINKS=1` is set,
+  in `experiments/e10_multi_fs/pipeline.py`, `experiments/e08_production_lifetimes/completed_links/life.py` and
+  `experiments/e20_atime_replay/build.py`. The package applies it with `hsmlife lifecycles --hard-links` or
+  `hard_links = true` in its settings. Both default to the rule of the registered plan of the first post-change
+  month, which counts a second name as a new file. `data/` releases the post-change lifecycles with and without the
+  rule, and `tests/test_hsmlife.py` checks the package against `pipeline.py` on a five-event example.
+- **Intervals.** The cluster bootstrap over second-level directory trees is implemented only in the study scripts:
+  `experiments/e08_production_lifetimes/waste_ci.py`, `experiments/e10_multi_fs/pipeline.py` and `pooled.py`, and
+  `experiments/e15_interval_change_eval/predict.py` and `evaluate.py`. The package gives point estimates.
+
+The registered plan of the change and its amendments are in `experiments/e15_interval_change_eval/ANALYSIS_PLAN.md`.
+
 ## Repository layout
 
 The repository holds two pieces of software.
@@ -49,7 +66,7 @@ DESCASSI, the discrete-event simulator of HSM that Section 6.3 uses to check the
 - `experiments/e01_*` to `experiments/e07_*`: earlier simulator experiments that the paper does not use. e07 is
   an earlier comparison of the model with the simulator, which e11 replaces.
 
-`tests/` holds the tests of both. With the packages in `requirements.txt`, `pytest` runs 243 tests and skips 4.
+`tests/` holds the tests of both. With the packages in `requirements.txt`, `pytest` runs 246 tests and skips 4.
 
 ## Licence
 

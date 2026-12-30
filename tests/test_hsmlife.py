@@ -119,6 +119,28 @@ def test_lifecycle_rules():
     assert L.T_lo[2] == 5 and list(L.bytes) == [50, 9, 70, 0]
 
 
+def _five_events():
+    # one inode: create, write close at 100 bytes, a second name, unlink at link count 2, unlink at link count 1
+    return _arrays([(10, 0, 1, 0, 1, 5), (12, 1, 1, 100, 1, 5), (20, 0, 1, 0, 2, 5), (30, 2, 1, 100, 2, 5),
+                    (40, 2, 1, 100, 1, 5)])
+
+
+def test_hard_link_rule_five_events():
+    off = lifecycles.build(_five_events(), 1000.0)
+    assert len(off) == 2 and off.bytes.sum() == 200 and list(off.status.astype(str)) == ["reuse", "death"]
+    on = lifecycles.build(_five_events(), 1000.0, hard_links=True)
+    assert len(on) == 1 and on.bytes.sum() == 100
+    assert on.status.astype(str).iloc[0] == "death" and on.T_hi.iloc[0] == 30 and on.tc.iloc[0] == 10
+
+
+@pytest.mark.parametrize("links", [False, True])
+def test_hard_link_rule_matches_paper_code(links):
+    P = _module("experiments/e10_multi_fs/pipeline.py", "pipeline_e10_links"); P.T1 = 1000.0; P.LINKS = links
+    a = lifecycles.build(_five_events(), 1000.0, hard_links=links); b = P.lifecycles(_five_events())
+    pd.testing.assert_frame_equal(a.reset_index(drop=True), b.reset_index(drop=True), check_categorical=False,
+                                  check_dtype=False)
+
+
 def test_lifecycles_match_paper_code(tmp_path):
     from hsmlife import example
     example.generate(str(tmp_path), days=4, rate_per_h=20, seed=3)

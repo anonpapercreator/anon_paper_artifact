@@ -42,7 +42,7 @@ Not reproducible from the release: the reduction of the raw audit logs to lifecy
 library-server logs, and the post-change replays with protection after a write close (`w3_write_rules.py`), because
 the release holds write-close times for the observation period only. These steps need the facility's raw records. Their scripts are included, and their outputs are committed (`MIGRATION_TIMING_STUDY.md`).
 
-The tests: `pip install -r requirements.txt pytest`, then `python3 -m pytest -q` (243 tests pass and 4 are skipped, in
+The tests: `pip install -r requirements.txt pytest`, then `python3 -m pytest -q` (246 tests pass and 4 are skipped, in
 about a minute: 228 of the simulator and 15 of the `hsmlife` tools).
 
 The Lean proofs of Section 5 are checked separately: see `lean/README.md` (`lake exe cache get`, then `lake build`).

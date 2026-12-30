@@ -47,7 +47,11 @@ replay with the values from the true curve. It takes a few seconds.
    Start a few days before the window: Storage Scale stores each audit file under the day on which it was opened,
    so records of the window can lie in older files. The reducer never reads an audit file whose data has been
    released to tape.
-3. **Lifecycles:** `hsmlife lifecycles --settings settings.toml --records records --out FS.parquet`
+3. **Lifecycles:** `hsmlife lifecycles --settings settings.toml --records records --out FS.parquet`.
+   Add `--hard-links` (or `hard_links = true` in the settings) to apply the paper's rule for hard links
+   (Section 3.1): a second name of a file that is still alive is merged into that file instead of being counted as
+   a new file. Without the rule, the second name's bytes are counted twice. The paper's registered analysis of the
+   first post-change month used the default (off); its Section 8 reports both variants.
 4. **Survival curves:** `hsmlife survival --settings settings.toml --lifecycles FS.parquet --out FS_survival.csv`
 5. **Evaluate policies in closed form:** `hsmlife evaluate --settings settings.toml --lifecycles FS.parquet --p 6h --p 1h`
    prints, for each run interval, the fraction copied and the exposure by volume and by count, and the bound
@@ -63,8 +67,16 @@ replay with the values from the true curve. It takes a few seconds.
 - A lifecycle starts at a CREATE record inside the window. A deletion is an UNLINK with link count 1; a file
   that disappears without one is detected when its inode is reused and is then dated between its last record and
   the reuse. Deletions that leave neither are counted as survivals, so deleted data is underestimated.
-- The model assumes that run times do not depend on file creation (assumption A3 of the paper). Compare
-  `hsmlife replay`'s logged result with the model to see how far your schedule departs from it.
+- The model and the bound assume that new files become due at random points of the run schedule (assumption A3
+  of the paper). A run log gives only the lengths of the intervals. If a job writes files at a fixed time before
+  each run, the mean wait can be much shorter or much longer than the bound. Check A3 with a sample of creation
+  times: compare `hsmlife replay`'s logged result with the model.
+- `hsmlife survival` gives Kaplan-Meier curves without intervals. The paper's 95% intervals come from a cluster
+  bootstrap over second-level directory trees, implemented in the experiment scripts
+  (`experiments/e08_production_lifetimes/waste_ci.py`, `experiments/e10_multi_fs/pipeline.py` and `pooled.py`,
+  `experiments/e15_interval_change_eval/predict.py` and `evaluate.py`), not in this package.
+- Run intervals shorter than ten steps of the survival grid (`grid_step`, default 60 s) give inaccurate closed
+  forms; `hsmlife evaluate` warns about them.
 - A file counts as protected when the run that selects it takes place (A4). Measure the time to a completed
   copy from your archive system's logs.
 

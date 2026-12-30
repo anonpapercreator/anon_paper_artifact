@@ -8,6 +8,7 @@ Example (settings.toml):
     policy_log_pattern = '(?P<time>\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d),\\d+ .*?[Pp]olicy (?P<fs>[A-Za-z0-9]+)_migrate_policy submitted'
     policy_log_utc_offset = "0h"  # local time of the policy log minus UTC
     prefix_depth = 2              # directory levels below the mount point that define a tree
+    hard_links = false            # true: merge a hard link into the file it names (paper, Section 3.1)
 """
 import re
 from dataclasses import dataclass, field, fields
@@ -40,6 +41,7 @@ class Settings:
     policy_log_utc_offset: float = 0.0
     prefix_depth: int = 2
     grid_step: float = 60.0
+    hard_links: bool = False
     extra: dict = field(default_factory=dict)
 
     def __post_init__(self):
