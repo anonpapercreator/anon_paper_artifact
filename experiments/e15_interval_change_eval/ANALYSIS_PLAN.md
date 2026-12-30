@@ -221,3 +221,49 @@ earlier result changes. This is a parsing repair; it changes no registered choic
    already held records timed in W4. No W4 outcome was computed before Amendment 3 and Note 4.
 
 This note changes no hypothesis, criterion, prediction or outcome.
+
+## Note 6 (December 30, 2026, after both analyses) — Table 6 replay cutoff
+
+Section 6 refers to the cutoff in the e12 replay for multiple file systems
+(`experiments/e12_trace_replay/replay_multi.py`). The implementation of O1 and O2 in
+`evaluate.py` differs from that rule. We checked this difference after we had computed both months'
+results. This note records the deviation retrospectively. The original plan, predictions,
+criteria and results remain unchanged.
+
+Both rules require a file to reach the 30-minute age threshold by the last logged migration run
+on its file system. They also limit how late in the observation window a user can create a file.
+The e12 script allows creation up to 6.5 hours before the window ends. Table 6 uses 7 hours.
+Both limits include equality. We used the same files for both schedules within each file system
+and month. The cutoff applies to the replays. The model in O3 uses the full month's survival curves.
+
+The former mean intervals on the seven primary file systems ranged from 6.259 to 6.274 hours.
+After a file reaches the age threshold, the e12 rule can leave just 6 hours until the window ends.
+The 7-hour rule leaves at least 6.5 hours. The next run then falls within the window for all
+72 offsets of the former schedule. The comparison establishes the effect of the extra half-hour.
+We cannot infer the original reason for the change from the code.
+
+### Retrospective sensitivity check
+
+We retained the sums for the files in Table 6 and replayed the additional files that the e12 rule
+admits. We used the seven primary file systems and the original treatment of hard links.
+The shorter cutoff adds 25 files in W3 and 1,447 files in W4. In W4, at least one offset puts
+the next run beyond the window for 383 files of positive size on A. Of these, 67 have censored
+lifetimes. We calculated the two extremes under the study's lifecycle model. In the first case
+each censored file disappears at the end of the window. In the second it survives until the
+next run selects it.
+
+| Month | Creation cutoff | Assumption for incomplete follow-up | Exposure ratio by volume | Net change in selected volume |
+|---|---|---|---:|---:|
+| W3 | 7 hours | Table 6 | 1.288872939 | 0.656281044% |
+| W3 | 6.5 hours | Both extremes agree | 1.288858432 | 0.656256110% |
+| W4 | 7 hours | Table 6 | 1.369236271 | 0.899529335% |
+| W4 | 6.5 hours | Deletion at the end of the window | 1.369231536 | 0.899529218% |
+| W4 | 6.5 hours | Survival until the next run | 1.369231539 | 0.899517832% |
+
+The exposure ratio divides mean exposure under the former schedule by mean exposure under
+the logged schedule. The percentage change uses the former schedule as the baseline.
+Both pooled point estimates agree at the precision of Table 6 in each month. These bounds
+describe incomplete follow-up. We did not recompute bootstrap intervals or repeat the
+hypothesis tests with the shorter cutoff.
+
+Run `python3 experiments/e21_review_checks/table6_cutoff_check.py` from the repository root.

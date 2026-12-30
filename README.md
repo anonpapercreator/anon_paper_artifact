@@ -1,10 +1,11 @@
 # Artifact of "Using File Lifetimes to Set Migration Intervals in Production HPC Storage"
 
-This repository holds the tools, data, analysis code and proofs behind the paper. The paper measures how long new
-files live on the HSM file systems of a research computing facility. It models how the age threshold and the run
-interval of a migration policy set two costs: the exposure of new data (the mean time that written data spends
-without an archival copy) and the archive writes. It then evaluates a production change from 6-hour to 4-hour
-policy runs against predictions that were committed before the analysis.
+This repository contains the tools, data, analysis code and proofs for the paper. We studied how long
+files live on the HSM file systems of a research computing facility. We modeled how the age threshold
+and the interval between migration runs affect exposure and the volume of data that the policy selects.
+In the replay, exposure ends when the policy selects a file or when a user deletes it, whichever happens
+first. Section 8 considers the time to the first completed copy separately. We compared the effects of
+6-hour and 4-hour schedules in replay with predictions that we recorded before each analysis.
 
 ## Where to start
 
@@ -33,8 +34,8 @@ policy runs against predictions that were committed before the analysis.
 
 ## The package and the study scripts
 
-The package `hsmlife` and the study scripts in `experiments/` compute the same lifecycles, survival curves, closed
-forms and replays. They differ in two ways:
+The `hsmlife` package and the study scripts in `experiments/` share the lifecycle, survival and replay methods.
+Three differences matter for reproduction.
 
 - **Rule for hard links** (Section 3.1). The study scripts apply it when the environment variable `HSM_LINKS=1` is set,
   in `experiments/e10_multi_fs/pipeline.py`, `experiments/e08_production_lifetimes/completed_links/life.py` and
@@ -45,6 +46,14 @@ forms and replays. They differ in two ways:
 - **Intervals.** The cluster bootstrap over second-level directory trees is implemented only in the study scripts:
   `experiments/e08_production_lifetimes/waste_ci.py`, `experiments/e10_multi_fs/pipeline.py` and `pooled.py`, and
   `experiments/e15_interval_change_eval/predict.py` and `evaluate.py`. The package gives point estimates.
+- **Replay cutoff.** Both schedules in Table 6 include files that users created at least 7 hours before the window
+  ended and at least 30 minutes before the last logged run on their file system. The `hsmlife replay` command
+  uses the configured age threshold and an additional margin. The margin is the largest of 6 hours, the
+  requested comparison periods and the longest gap between runs in the window. Each file must also reach
+  the age threshold by the last logged run. The package can therefore include a different set of files.
+  Use `experiments/e15_interval_change_eval/evaluate.py` through `reproduce.sh` to reproduce Table 6.
+  [Note 6](experiments/e15_interval_change_eval/ANALYSIS_PLAN.md)
+  documents the difference from the original plan and the retrospective check.
 
 The registered plan of the change and its amendments are in `experiments/e15_interval_change_eval/ANALYSIS_PLAN.md`.
 
@@ -66,7 +75,7 @@ DESCASSI, the discrete-event simulator of HSM that Section 6.3 uses to check the
 - `experiments/e01_*` to `experiments/e07_*`: earlier simulator experiments that the paper does not use. e07 is
   an earlier comparison of the model with the simulator, which e11 replaces.
 
-`tests/` holds the tests of both. With the packages in `requirements.txt`, `pytest` runs 246 tests and skips 4.
+`tests/` holds the tests of both. With the packages in `requirements.txt`, 246 tests pass and 4 are skipped.
 
 ## Licence
 

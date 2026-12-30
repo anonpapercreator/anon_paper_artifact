@@ -8,12 +8,13 @@ usage:
   python3 evaluate.py --pool --out OUTDIR --pred predictions_amended.json [--pred-orig predictions.json]
 
 Per file system, from the W3 extract (directories 2026-09-20 to 2026-11-19, records timed in W3 only):
-  O1  replay of the W3 lifecycles against the logged W3 runs (the e12 method and birth cutoff):
-      C_act, V_act
+  O1  replay of the W3 lifecycles against the logged W3 runs: C_act, V_act
   O2  replay of the same lifecycles against equally spaced runs at the file system's W1 mean
       interval (from the registered predictions), averaged over 72 phases: C_cf, V_cf
   O3  the model (Section 5, i.i.d.-interval form) with the W3 Kaplan-Meier curves at the W3
       intervals: C_mod, V_mod
+O1 and O2 include files that users created at least 7 hours before the window ended and at least 30 minutes
+before the last logged run. Note 6 of ANALYSIS_PLAN.md explains how this differs from e12.
 Bootstrap: multinomial over directory trees within each file system (stratified by file system
 when pooled), replay and model paired, 400 replicates, seed 15.
 """

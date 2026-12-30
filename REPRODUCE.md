@@ -19,8 +19,8 @@ their names; the registered test of the change (Table 6) uses the lifecycles wit
 | Copy times from the library-server logs (Section 8) | `reproduced/e19.json` | mean time by volume from selection to the first completed copy, over the selected versions with all three copies completed, 0.216 h before the change on A to I (`W1`) and 0.189 h after it on A and D to I (`W3`). The paper compares the two months on the same file systems, A and D to I: 0.16 h and 0.19 h (`experiments/e20_atime_replay/results/pool7.json`) |
 | Reductions to the first completed copy after the change (Section 8) | `reproduced/pool7.json` (`change`) | creation 1.262, first close 1.239, last close 1.202; computed from the committed sums in `experiments/e20_atime_replay/results/w3_write_rules.json`. A projection: under each schedule, the mean delay times the fraction selected is added to the replayed exposure, also for selections whose copies all failed. With the mean over versions with at least one completed copy, the three values change by less than 0.001 |
 | Bytes per day to the first tape copy (Section 6.2) | `reproduced/tape_w1.log`, `reproduced/tape_w3.log` | logged against predicted, A to I: 27.8 against 27.3 TB a day (observation period), 30.5 against 30.9 TB a day (first post-change month) |
-| Registered test of the change to 4-hour runs, Table 6 (Section 8) | `reproduced/table6.txt`, `reproduced/e15/outcomes.json` | pooled over A and D to I: exposure reduction 1.289 by volume (1.222 to 1.341) and 1.175 by count; added writes 0.66%; replay over model 1.047 for exposure and 1.002 for writes |
-| Registered test of the change, second post-change month, Table 6 (Section 8) | `reproduced/table6_w4.txt`, `reproduced/e15_w4/outcomes.json` | pooled over A and D to I: exposure reduction 1.369 by volume (1.333 to 1.408) and 1.349 by count; added writes 0.90%; replay over model 1.005 for exposure and 1.002 for writes |
+| Registered test of the change to 4-hour runs, Table 6 (Section 8) | `reproduced/table6.txt`, `reproduced/e15/outcomes.json` | pooled over A and D to I: exposure reduction 1.289 by volume (1.222 to 1.341) and 1.175 by count; net increase in selected volume 0.66%; replay over model 1.047 for exposure and 1.002 for selected volume |
+| Registered test of the change, second post-change month, Table 6 (Section 8) | `reproduced/table6_w4.txt`, `reproduced/e15_w4/outcomes.json` | pooled over A and D to I: exposure reduction 1.369 by volume (1.333 to 1.408) and 1.349 by count; net increase in selected volume 0.90%; replay over model 1.005 for exposure and 1.002 for selected volume |
 | Widths of the H3 intervals if the model were exact (Section 8) | `reproduced/h3_width.csv` | by volume, H3 could pass in the first post-change month only on A (pooled re-centred interval 0.961 to 1.053); in the second, on A, D, I and pooled |
 | Hourly projection with a longer copy delay (earlier versions of Section 7.3; no longer in the paper) | `reproduced/copy_delay_range.json` | with the time to the first copy 1.26 times longer under hourly runs: 2.1 TB (first-close rule) and 3.3 TB (last-close rule) without a completed copy |
 | Comparison with the run-log benchmark, exploratory (Section 8): (a + p_pre/2) divided by the bound from the logged intervals, with no lifetimes or creation times | `reproduced/timing_vs_model.csv`, `.log` | file system D: benchmark 1.37 and 1.39, model 1.32 and 1.34, replay 1.22 and 1.34 (first and second post-change months) |
@@ -31,7 +31,7 @@ their names; the registered test of the change (Table 6) uses the lifecycles wit
 | Hourly and 2-hourly runs when each run takes 45 minutes (Section 7.3) | `reproduced/run_duration.json` | hourly 2.743-fold for 2.54% more archive writes; every 2 hours 2.027-fold; with 18-minute runs 3.080 and 2.166, the values of earlier versions |
 | Files submitted in the first post-change month against the model, registered secondary measure computed on December 26 (Section 6.2) | `reproduced/w3_policy_count.json` | A and D to I: 10,382,186 submitted against 9,875,941 predicted; on single file systems 0.998 (F) to 1.289 (H) |
 | Reads before deletion in the first post-change month, registered secondary measure computed on December 26 (Section 4.2) | committed `experiments/e21_review_checks/results/w3_reads/pooled_seven.json` (needs the raw extracts; `run_w3_reads.sh`) | within 30 minutes: 5.37% by count (0.76% to 15.8%), 5.11% by volume (1.47% to 12.0%); I 11.7%, E 13.0% by count |
-| With `LINKS=1`: the same test with the rule for hard links (Section 8) | `reproduced/table6_links.txt` | exposure reduction 1.290 by volume (1.225 to 1.347) against 1.350 predicted; added writes 0.53% against 0.59% |
+| With `LINKS=1`: the same test with the rule for hard links (Section 8) | `reproduced/table6_links.txt` | exposure reduction 1.290 by volume (1.225 to 1.347) against 1.350 predicted; net increase in selected volume 0.53% against 0.59% |
 
 Point estimates agree with the committed results to within rounding error (relative differences below 1e-11). For
 Table 6 the bootstrap intervals also agree to within 1e-10, because the released tree indices keep the order of the
@@ -42,10 +42,19 @@ Not reproducible from the release: the reduction of the raw audit logs to lifecy
 library-server logs, and the post-change replays with protection after a write close (`w3_write_rules.py`), because
 the release holds write-close times for the observation period only. These steps need the facility's raw records. Their scripts are included, and their outputs are committed (`MIGRATION_TIMING_STUDY.md`).
 
-The tests: `pip install -r requirements.txt pytest`, then `python3 -m pytest -q` (246 tests pass and 4 are skipped, in
-about a minute: 228 of the simulator and 15 of the `hsmlife` tools).
+Run `pip install -r requirements.txt pytest` and then `python3 -m pytest -q`. In our check, 228 simulator tests
+and 18 `hsmlife` tests passed. The suite skipped four tests.
 
 The Lean proofs of Section 5 are checked separately: see `lean/README.md` (`lake exe cache get`, then `lake build`).
+
+### Table 6 cutoff check
+
+From the repository root, run `python3 experiments/e21_review_checks/table6_cutoff_check.py`.
+The check uses the stored e15 sums and replays only the additional files that the e12 rule admits.
+It writes the results to the terminal and leaves the original outputs intact. With either rule the
+pooled ratios round to 1.29 and 1.37, and net selected volume rises by 0.66% and 0.90%.
+Note 6 in [the analysis plan](experiments/e15_interval_change_eval/ANALYSIS_PLAN.md) gives the bounds
+for incomplete follow-up. This check covers point estimates only.
 
 ## Which results read committed files
 
