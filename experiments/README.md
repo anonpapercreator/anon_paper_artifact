@@ -1,7 +1,32 @@
-# DESCASSI Experimental Protocol
+# Experiments
 
-This directory contains reproducible experiments for DESCASSI. E1 to E4 are simulator
-experiments; the lifetime study (E7 to E10) is described in `../LIFETIME_STUDY.md`.
+| Folder | Paper | Content |
+|---|---|---|
+| `e01_mm1_baseline` to `e06_sota_flash` | not used | Earlier simulator experiments, described below |
+| `e07_interval_model_validation` | not used | Earlier comparison of the model with the simulator, replaced by e11 (`NOTE.md`) |
+| `e08_production_lifetimes` | Sections 3, 4, 7.2 | File system A: lifecycles, survival and hazard (Figures 3 and 4), policy alternatives (Table 4) |
+| `e09_policy_log` | Sections 6.2, 7.3 | Policy log: run intervals, files submitted, run durations from the job polls |
+| `e10_multi_fs` | Sections 3, 4, 7 | Twelve file systems: Table 5, Figure 5, the earlier month |
+| `e11_model_sim_sweep` | Section 6.3 | Closed forms against the DESCASSI simulator |
+| `e12_trace_replay` | Section 6.1 | Replay of the logged policy runs |
+| `e13_lifecycle_classes` | Section 4.2 | Reads before deletion (Table 2), with its plan |
+| `e14_interval_change` | Sections 7.3, 8 | Run intervals before and after the change to 4-hour runs |
+| `e15_interval_change_eval` | Section 8 | Registered evaluation of the change: plan, predictions, outcomes (Table 6, Figure 6) |
+| `e16_first_month_lookback` | Section 3.1 | Recomputation of the observation period with the earlier audit files |
+| `e17_a3_blocks` | Sections 3.1, 7.3, 8 | Tests of (A3), intervals over trees and days |
+| `e18_reads_checks` | Section 4.2 | Checks of the read shares |
+| `e19_protection_delay` | Sections 6.2, 8 | Copy times, failed copies and bytes written to tape, from the library-server logs |
+| `e20_atime_replay` | Sections 7.1, 7.3, 8 | Age from the access time; protection after a write close |
+| `e21_review_checks` | Sections 4.2, 6.2, 7.3, 8 | Further checks, including the H3 widths and the timing benchmark |
+| `e22_hard_links` | Sections 3.1, 8 | The rule for hard links |
+
+`../MIGRATION_TIMING_STUDY.md` describes e08 to e22 in more detail, and `../REPRODUCE.md` lists the ones that
+`../reproduce.sh` reruns from the released data.
+
+# Earlier simulator experiments (E1 to E6)
+
+E1 to E4 are described below. E5 and E6 run the simulator on synthetic workloads modelled on IOR and on the FLASH and LAMMPS applications. The paper
+does not use E1 to E7.
 
 ## Quick Start
 

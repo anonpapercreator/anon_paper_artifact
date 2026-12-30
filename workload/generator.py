@@ -390,7 +390,7 @@ class DMFTraceReader:
     """
     Reads a normalised DMF 7 trace file and replays events into the simulation.
 
-    Trace format (CSV or JSON Lines) — see MATHEMATICAL_MODEL.md §10 for
+    Trace format (CSV or JSON Lines) — see docs/simulator/MATHEMATICAL_MODEL.md §10 for
     the full field specification.
 
     The reader extracts the arrival pattern (timestamps + file sizes) from real
@@ -399,7 +399,7 @@ class DMFTraceReader:
 
     Supports two normalised input sources:
         1. Direct export from dmqview / dmstat logs (see parse_dmstat_line)
-        2. Generic normalised CSV/JSONL (see MATHEMATICAL_MODEL.md)
+        2. Generic normalised CSV/JSONL (see docs/simulator/MATHEMATICAL_MODEL.md)
     """
 
     REQUIRED_FIELDS = {"timestamp_s", "event_type", "file_id", "file_size_bytes"}

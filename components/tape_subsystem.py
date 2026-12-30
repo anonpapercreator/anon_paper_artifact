@@ -10,7 +10,7 @@ Models the complete tape-side infrastructure of DMF 7:
     5. LibraryServer    — LS accrual buffer (DMF 7-specific batching behaviour)
     6. TapeSubsystem    — Top-level coordinator
 
-Mathematical models documented in MATHEMATICAL_MODEL.md §4.5 and §4.6.
+Mathematical models documented in docs/simulator/MATHEMATICAL_MODEL.md §4.5 and §4.6.
 """
 
 from __future__ import annotations
@@ -166,7 +166,7 @@ class TapeRobot:
     For dual-robot libraries (Spectra TFinity), two independent arms serve
     separate zones; cross-zone handoff incurs an additional penalty.
 
-    See MATHEMATICAL_MODEL.md §4.5.
+    See docs/simulator/MATHEMATICAL_MODEL.md §4.5.
     """
 
     def __init__(self, env: simpy.Environment, cfg: dict,
@@ -283,7 +283,7 @@ class TapeDrive:
     Service time components:
         S = S_mount + S_seek + S_transfer + S_unload
 
-    See MATHEMATICAL_MODEL.md §4.6.
+    See docs/simulator/MATHEMATICAL_MODEL.md §4.6.
     """
 
     def __init__(self, drive_id: int, env: simpy.Environment, cfg: dict,
@@ -549,7 +549,7 @@ class LibraryServer:
         - Buffer flushes when: total bytes ≥ LS_MIN_BATCH or wait ≥ LS_MAX_WAIT
         - Flushed batches are dispatched to available drives via VGs
 
-    See MATHEMATICAL_MODEL.md §5.2.
+    See docs/simulator/MATHEMATICAL_MODEL.md §5.2.
     """
 
     def __init__(self, env: simpy.Environment, cfg: dict,

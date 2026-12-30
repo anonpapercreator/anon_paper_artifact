@@ -1,7 +1,7 @@
 # Migration timing study: code, data and results
 
-This file describes the additions for the paper on file lifetimes and migration timing on HSM file systems. The
-earlier lifetime-study material (`LIFETIME_STUDY.md`, experiments e07 to e11) is unchanged. File systems are labelled
+This file maps the paper to the code, data and results in this repository. `README.md` gives a shorter overview by
+section. File systems are labelled
 A to L as in the paper (M to Q for file systems outside the study). All times in the released data and policy logs are
 UTC.
 
@@ -51,13 +51,16 @@ its dated notes, is `experiments/e15_interval_change_eval/ANALYSIS_PLAN.md`.
 
 The proof of the window-hazard lemma referred to in Section 5 is `docs/lemma_window_hazard.md`.
 
-## Experiments added
+## Experiments
 
 | Experiment | Content |
 |---|---|
+
 | e08 `completed_links/` | File system A, observation period (August 28 to September 26) with the 31-day lookback and the rule for hard links: Table 4 (`table4.py`), survival and hazard figures; `completed/` without the rule |
+| e09 | Policy log, July 29 to September 29: run intervals and files submitted (`plog.py`, `pred.py`; the per-file-system versions are `e10_multi_fs/plog_window.py` and `pred_fs.py`); run durations and gaps between runs from the job polls of September 28 (`poll_runs.py`) (Sections 6.2, 7.3) |
 | e10 `results_completed_links/` | Twelve file systems, observation period with the lookback and the rule for hard links (Table 5, `pooled_rows.py`; Figure 5, `tradeoff_ad.py`, output in `ninefs_links/tradeoff_ad_*.csv`); `results_completed/` without the rule; `results_w2_links/` the earlier month (July 29 to August 27) |
-| e12 | Replay of the logged policy runs on the recorded lifecycles |
+| e11 | Comparison of the closed forms with the DESCASSI simulator: plan with its amendment (`PLAN.md`), the cohort estimator (`run_cohort.py`, `analyze_cohort.py`) and results (`RESULTS.md`) (Section 6.3). e07 is an earlier comparison that e11 replaces |
+| e12 | Replay of the logged policy runs on the recorded lifecycles (Section 6.1) |
 | e13 | Reads before deletion (registered plan, `ANALYSIS_PLAN.md`) |
 | e14 | Run intervals before and after the change to 4-hour runs |
 | e15 | Registered evaluation of the change (plan, predictions, outcomes, phase analysis); `results_w4_eval*/`, the second registered month (Amendment 2), from the reduced audit records, which are not released |

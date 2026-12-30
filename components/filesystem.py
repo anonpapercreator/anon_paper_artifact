@@ -8,7 +8,7 @@ Models the disk-side infrastructure of DMF 7 and the policy engine.
     3. DataMoverPool   — N parallel M/G/1 data mover servers
     4. PolicyEngine    — DMF 7 faithful policy: cycles, watermarks, accrual
 
-See MATHEMATICAL_MODEL.md §4.1, §4.2, §4.3, §5.
+See docs/simulator/MATHEMATICAL_MODEL.md §4.1, §4.2, §4.3, §5.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ class DiskCache:
     Models the Lustre/HPC disk filesystem tier as a G/G/1 queue with a
     hard finite-capacity gate.
 
-    Service time distribution: LogNormal(μ, σ) — see MATHEMATICAL_MODEL.md §4.1.
+    Service time distribution: LogNormal(μ, σ) — see docs/simulator/MATHEMATICAL_MODEL.md §4.1.
 
     Capacity gate:
         A real DMF-fronted Lustre cache cannot grow past its configured
@@ -261,7 +261,7 @@ class Interconnect:
     Service time is deterministic for a given file size:
         S(f) = f.size_bytes / bandwidth + fixed_latency
 
-    See MATHEMATICAL_MODEL.md §4.2.
+    See docs/simulator/MATHEMATICAL_MODEL.md §4.2.
     """
 
     def __init__(self, env: simpy.Environment, cfg: dict,
@@ -302,7 +302,7 @@ class DataMoverPool:
     Effective bandwidth accounts for NODE_BANDWIDTH, HBA_BANDWIDTH,
     and BANDWIDTH_MULTIPLIER (compression).
 
-    See MATHEMATICAL_MODEL.md §4.3.
+    See docs/simulator/MATHEMATICAL_MODEL.md §4.3.
     """
 
     def __init__(self, env: simpy.Environment, cfg: dict,
@@ -358,7 +358,7 @@ class PolicyEngine:
         - Dispatches to tape subsystem via LS accrual buffer
         - Handles trickle migration (DMMIGRATE_TRICKLE / DMMIGRATE_UNACK)
 
-    See MATHEMATICAL_MODEL.md §5.
+    See docs/simulator/MATHEMATICAL_MODEL.md §5.
     """
 
     def __init__(self, env: simpy.Environment, cfg: dict,

@@ -182,6 +182,6 @@ sqlite3 ~/.hsm_sim/hsm_sim.db "SELECT id, name, status FROM sweeps;"
 
 ## Need Help?
 
-- Full README: `README.md`
-- Specification: `SPEC.md`
-- Configuration: `default_config.yaml`
+- Full manual: `docs/simulator/README.md`
+- Specification: `docs/simulator/SPEC.md`
+- Configuration: `config/default_config.yaml`
